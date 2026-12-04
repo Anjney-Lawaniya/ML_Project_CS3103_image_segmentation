@@ -176,11 +176,11 @@ class EntropyViTSegmenter(DenseViTSegmenter):
         """Hard keep decision [B, K] (float 0/1) for the given tokens.
 
         entropy: keep iff H > tau (tau <= 0 keeps everything, tau >= 1 nothing).
-        random: same expected per-sample keep ratio as the entropy rule, chosen
-            uniformly at random (budget-matched control; not reproducible
-            across the two execution paths).
-        inverted_confidence: the complement of the entropy rule (keeps the
-            confident tokens). With tau <= 0 that is nothing; with tau >= 1 all.
+        random: exactly the same per-sample keep count as the entropy rule,
+            chosen uniformly at random (not reproducible across the two
+            execution paths).
+        inverted_confidence: keeps, per sample, the same number of tokens as the
+            entropy rule but the LOWEST-entropy (most confident) ones.
         forced: an explicit [B, K] mask that overrides the rule.
         `valid` marks real (non-padding) tokens on the physical path.
         """
@@ -196,12 +196,17 @@ class EntropyViTSegmenter(DenseViTSegmenter):
             entropy_keep = entropy > tau
         if self.routing_mode == "entropy":
             keep = entropy_keep
-        elif self.routing_mode == "inverted_confidence":
-            keep = ~entropy_keep
-        else:  # random, budget matched per sample
-            count = valid.sum(dim=1, keepdim=True).clamp(min=1)
-            ratio = (entropy_keep & valid).sum(dim=1, keepdim=True).float() / count
-            keep = torch.rand_like(entropy) < ratio
+        else:
+            # inverted_confidence and random: strictly per-sample budget-matched to the
+            # entropy rule. k_b = number of valid tokens the entropy rule keeps for sample b.
+            k_b = (entropy_keep & valid).sum(dim=1, keepdim=True)  # [B, 1]
+            if self.routing_mode == "inverted_confidence":
+                score = entropy.detach().float()  # lowest entropy (most confident) first
+            else:
+                score = torch.rand_like(entropy, dtype=torch.float32)
+            score = score.masked_fill(~valid, 2.0)  # invalid tokens rank last
+            rank = score.argsort(dim=1).argsort(dim=1)
+            keep = rank < k_b
         return (keep & valid).float()
 
     @staticmethod
@@ -506,3 +511,4 @@ if __name__ == "__main__":
     model = EntropyViTSegmenter(pretrained=False).eval()
     with torch.no_grad():
         print(tuple(model(torch.randn(1, 3, 512, 512), tau=0.5).shape))
+
