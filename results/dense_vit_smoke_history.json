@@ -1,0 +1,15 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.8690700232982635,
+    "val_loss": 0.7878014147281647,
+    "val_f1": 0.0,
+    "val_iou": 0.0,
+    "val_precision": 0.0,
+    "val_recall": 0.0,
+    "top_encoder_lr": 0.0002,
+    "encoder_lr": 0.0002,
+    "decoder_lr": 0.001,
+    "epoch_seconds": 4.634304900000643
+  }
+]
