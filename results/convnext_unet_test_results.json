@@ -1,0 +1,63 @@
+{
+  "model": "convnext_unet",
+  "checkpoint": "checkpoints\\convnext_unet_best.pt",
+  "checkpoint_epoch": 22,
+  "best_val_f1": 0.6701976570039838,
+  "smoke_test": false,
+  "test": {
+    "num_tiles": 167,
+    "loss": 0.27017585210457534,
+    "micro_f1": 0.6577384007224161,
+    "micro_iou": 0.4900225120620423,
+    "precision": 0.6645569288294865,
+    "recall": 0.651058371349747,
+    "boundary_f1_mean": 0.7885653058415932,
+    "hd95_median": 14.541322061754876,
+    "hd95_valid_tiles": 162
+  },
+  "gflops": 65.279492096,
+  "latency": {
+    "batch_1": {
+      "ms_per_image": 9.675250898216765,
+      "fps": 103.35649282069873
+    },
+    "batch_4": {
+      "ms_per_image": 7.896560365823949,
+      "fps": 126.63741599797892
+    },
+    "batch_8": {
+      "ms_per_image": 7.71295624999766,
+      "fps": 129.651973586691
+    },
+    "latency_tiles": 167
+  },
+  "parameters_millions": {
+    "encoder": 27.818592,
+    "decoder": 3.323377,
+    "total": 31.141969
+  },
+  "device": "cuda",
+  "args": {
+    "model": "all",
+    "epochs": 40,
+    "warmup_epochs": 3,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "encoder_lr": 0.0001,
+    "decoder_lr": 0.001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "seed": 67,
+    "deterministic": false,
+    "num_workers": 2,
+    "data_dir": "data/raw",
+    "splits_dir": "data/splits",
+    "no_pretrained": false,
+    "resume": null,
+    "eval_only": false,
+    "checkpoint": null,
+    "latency_warmup": 20,
+    "latency_repeats": 3,
+    "smoke_test": false
+  }
+}
