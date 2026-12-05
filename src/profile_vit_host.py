@@ -1,7 +1,7 @@
 """Sanity check, FLOPs split and latency profiler for the dense ViT host.
 
 Usage:
-    python -m src.profile_vit_host [--pretrained]
+    python -m src.profile_vit_host [--pretrained] [--no-spatial-stem] [--drop-path-rate 0.1]
 """
 
 from __future__ import annotations
@@ -17,11 +17,16 @@ WARMUP_ITERATIONS = 20
 TIMED_ITERATIONS = 100
 
 
+VRAM_LIMIT_GB = 8.0
+VRAM_COMFORT_GB = 6.5  # leaves headroom for the CUDA context and the data loader
+SHARE_TARGET_PERCENT = 96.0
+
+
 def count_parameters(model: DenseViTSegmenter) -> tuple[float, float, float]:
-    """Return (encoder, decoder, total) parameter counts in millions."""
-    decoder = sum(p.numel() for p in model.decoder.parameters())
+    """Return (ViT encoder, spatial stem + decoder, total) parameters in millions."""
+    stem_decoder = sum(p.numel() for p in model.stem_decoder_parameters())
     total = sum(p.numel() for p in model.parameters())
-    return (total - decoder) / 1e6, decoder / 1e6, total / 1e6
+    return (total - stem_decoder) / 1e6, stem_decoder / 1e6, total / 1e6
 
 
 def check_forward_backward(model: DenseViTSegmenter, device: torch.device) -> None:
@@ -49,29 +54,37 @@ def check_forward_backward(model: DenseViTSegmenter, device: torch.device) -> No
         print(f"Note: {len(missing)} parameters received no gradient (e.g. {missing[:3]})")
 
 
-def measure_flops(model: DenseViTSegmenter, device: torch.device) -> None:
-    """Encoder/decoder GFLOPs for one [1, 3, 512, 512] image (FlopCounterMode)."""
+def measure_flops(model: DenseViTSegmenter, device: torch.device) -> float | None:
+    """ViT encoder vs spatial stem + decoder GFLOPs for one [1, 3, 512, 512] image.
+
+    Returns the ViT encoder share in percent, or None if FLOPs are unavailable.
+    """
     try:
         from torch.utils.flop_counter import FlopCounterMode
     except ImportError:
         print("FLOPs: torch.utils.flop_counter is unavailable; upgrade PyTorch (>= 2.1).")
-        return
+        return None
     model.eval()
     image = torch.randn(1, 3, IMAGE_SIZE, IMAGE_SIZE, device=device)
     with torch.no_grad():
+        with FlopCounterMode(display=False) as stem_counter:
+            stem_features = model.forward_stem(image)
         with FlopCounterMode(display=False) as encoder_counter:
             spatial_tokens, _ = model.forward_encoder(image)
         with FlopCounterMode(display=False) as decoder_counter:
-            model.forward_decoder(spatial_tokens)
+            model.forward_decoder(spatial_tokens, stem_features)
+    stem_gflops = stem_counter.get_total_flops() / 1e9
     encoder_gflops = encoder_counter.get_total_flops() / 1e9
     decoder_gflops = decoder_counter.get_total_flops() / 1e9
-    total_gflops = encoder_gflops + decoder_gflops
+    stem_decoder_gflops = stem_gflops + decoder_gflops
+    total_gflops = encoder_gflops + stem_decoder_gflops
     share = 100.0 * encoder_gflops / total_gflops if total_gflops else float("nan")
-    print(f"Encoder GFLOPs: {encoder_gflops:.2f}")
-    print(f"Decoder GFLOPs: {decoder_gflops:.2f}")
-    print(f"Total GFLOPs:   {total_gflops:.2f}")
-    print(f"Encoder share:  {share:.1f}%")
+    print(f"ViT Encoder GFLOPs:        {encoder_gflops:.2f}")
+    print(f"Spatial Stem + Decoder:    {stem_decoder_gflops:.2f}  (stem {stem_gflops:.2f}, decoder {decoder_gflops:.2f})")
+    print(f"Total GFLOPs:              {total_gflops:.2f}")
+    print(f"ViT Encoder Share:         {share:.2f}%")
     print("(FLOPs counted as 2 per multiply-accumulate, FlopCounterMode convention)")
+    return share
 
 
 @torch.no_grad()
@@ -99,11 +112,11 @@ def benchmark_latency(model: DenseViTSegmenter, device: torch.device) -> None:
         )
 
 
-def measure_peak_memory(model: DenseViTSegmenter, device: torch.device) -> None:
+def measure_peak_memory(model: DenseViTSegmenter, device: torch.device) -> float | None:
     """Peak CUDA VRAM (GB) for a batch-4 AMP forward + backward pass."""
     if device.type != "cuda":
         print("Peak VRAM: CUDA is not available; skipping.")
-        return
+        return None
     model.train()
     model.zero_grad(set_to_none=True)
     torch.cuda.empty_cache()
@@ -115,6 +128,25 @@ def measure_peak_memory(model: DenseViTSegmenter, device: torch.device) -> None:
     torch.cuda.synchronize()
     peak_gb = torch.cuda.max_memory_allocated(device) / 1024**3
     print(f"Peak VRAM (batch 4, AMP forward+backward): {peak_gb:.2f} GB")
+    return peak_gb
+
+
+def report_checks(share: float | None, peak_gb: float | None) -> None:
+    """Print PASS/FAIL lines for the ViT encoder share and the 8 GB VRAM budget."""
+    if share is not None:
+        verdict = "PASS" if share > SHARE_TARGET_PERCENT else "FAIL"
+        print(f"[{verdict}] ViT Encoder Share {share:.2f}% (target > {SHARE_TARGET_PERCENT:.0f}%)")
+    if peak_gb is not None:
+        if peak_gb <= VRAM_COMFORT_GB:
+            verdict = "PASS"
+        elif peak_gb <= VRAM_LIMIT_GB:
+            verdict = "TIGHT"
+        else:
+            verdict = "FAIL"
+        print(
+            f"[{verdict}] Peak VRAM {peak_gb:.2f} GB "
+            f"(comfortable <= {VRAM_COMFORT_GB} GB, hard limit {VRAM_LIMIT_GB:.0f} GB)"
+        )
 
 
 def main() -> None:
@@ -124,17 +156,34 @@ def main() -> None:
         action="store_true",
         help="Also download pretrained MAE weights to verify loading.",
     )
+    parser.add_argument("--drop-path-rate", type=float, default=0.1)
+    parser.add_argument(
+        "--no-spatial-stem",
+        action="store_true",
+        help="Profile the stemless host (ablation).",
+    )
+    parser.add_argument("--backbone-name", default="vit_base_patch16_224.mae")
     options = parser.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
-    model = DenseViTSegmenter(pretrained=options.pretrained).to(device)
+    model = DenseViTSegmenter(
+        backbone_name=options.backbone_name,
+        pretrained=options.pretrained,
+        drop_path_rate=options.drop_path_rate,
+        use_spatial_stem=not options.no_spatial_stem,
+    ).to(device)
+    print(f"Spatial stem: {'on' if model.use_spatial_stem else 'off'} | drop_path_rate={options.drop_path_rate}")
 
-    encoder_m, decoder_m, total_m = count_parameters(model)
-    print(f"Parameters: encoder {encoder_m:.2f}M | decoder {decoder_m:.2f}M | total {total_m:.2f}M")
+    encoder_m, stem_decoder_m, total_m = count_parameters(model)
+    print(
+        f"Parameters: ViT Encoder {encoder_m:.2f}M | "
+        f"Spatial Stem + Decoder {stem_decoder_m:.2f}M | Total {total_m:.2f}M"
+    )
     check_forward_backward(model, device)
-    measure_flops(model, device)
+    share = measure_flops(model, device)
     benchmark_latency(model, device)
-    measure_peak_memory(model, device)
+    peak_gb = measure_peak_memory(model, device)
+    report_checks(share, peak_gb)
 
 
 if __name__ == "__main__":

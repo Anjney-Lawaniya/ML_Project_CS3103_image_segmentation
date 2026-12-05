@@ -1,0 +1,2501 @@
+{
+  "checkpoint": "checkpoints\\entropy_vit_best.pt",
+  "checkpoint_epoch": 17,
+  "best_val_f1": 0.6569815535344561,
+  "smoke_test": false,
+  "train_tau": 0.5,
+  "prune_after_blocks": [
+    2,
+    5,
+    8
+  ],
+  "last_layer_fusion": true,
+  "spatial_stem": true,
+  "evaluation_notes": "Test metrics and GFLOPs are computed tile by tile (B=1) over every test tile, physical_pruning=True, AMP on CUDA. mean_total_gflops is the exact mean of FlopCounterMode totals per tile (gflops_tiles_counted tiles). Latency is the median of repeated passes over real test tiles at each batch size.",
+  "tau_sweep": [
+    {
+      "tau": 0.0,
+      "num_tiles": 167,
+      "micro_f1": 0.6540068956185658,
+      "micro_iou": 0.48589171333022685,
+      "precision": 0.7178567639849696,
+      "recall": 0.6005875532875984,
+      "boundary_f1_mean": 0.7704686823854688,
+      "hd95_median": 22.84610526031487,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 1.0,
+      "active_ratio_per_stage": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_total_gflops": 218.13110783999997,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 12.208639520961473,
+          "fps": 81.90920849805273,
+          "speedup_vs_tau0": 1.0
+        },
+        "batch_4": {
+          "ms_per_image": 12.121928048788792,
+          "fps": 82.4951275057204,
+          "speedup_vs_tau0": 1.0
+        },
+        "batch_8": {
+          "ms_per_image": 12.947792500017385,
+          "fps": 77.23324265496665,
+          "speedup_vs_tau0": 1.0
+        }
+      }
+    },
+    {
+      "tau": 0.1,
+      "num_tiles": 167,
+      "micro_f1": 0.6535147264521818,
+      "micro_iou": 0.48534858812844883,
+      "precision": 0.7155411072310109,
+      "recall": 0.601384006106294,
+      "boundary_f1_mean": 0.7725106106080232,
+      "hd95_median": 22.682268423669857,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.7473897420003742,
+      "active_ratio_per_stage": [
+        0.7730281624251497,
+        0.7322289015718563,
+        0.731673372005988
+      ],
+      "mean_total_gflops": 178.3695411230659,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 11.403386826343935,
+          "fps": 87.69324545667563,
+          "speedup_vs_tau0": 1.0706152222037453
+        },
+        "batch_4": {
+          "ms_per_image": 12.758467682920681,
+          "fps": 78.37931833606204,
+          "speedup_vs_tau0": 0.9501084573828562
+        },
+        "batch_8": {
+          "ms_per_image": 14.094347499985815,
+          "fps": 70.95042888654523,
+          "speedup_vs_tau0": 0.9186514310102271
+        }
+      }
+    },
+    {
+      "tau": 0.2,
+      "num_tiles": 167,
+      "micro_f1": 0.6529874270843404,
+      "micro_iou": 0.4847671359673537,
+      "precision": 0.7082251484185977,
+      "recall": 0.6057427751686097,
+      "boundary_f1_mean": 0.7699429780155824,
+      "hd95_median": 21.302941913658195,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.46732316616766467,
+      "active_ratio_per_stage": [
+        0.5030934225299402,
+        0.44979767028443113,
+        0.4399560254491018
+      ],
+      "mean_total_gflops": 137.94391475353294,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 10.663355688624952,
+          "fps": 93.77910942863342,
+          "speedup_vs_tau0": 1.1449153416109845
+        },
+        "batch_4": {
+          "ms_per_image": 11.468425000003197,
+          "fps": 87.1959314378148,
+          "speedup_vs_tau0": 1.0569828070363116
+        },
+        "batch_8": {
+          "ms_per_image": 12.817825625006662,
+          "fps": 78.0163523249272,
+          "speedup_vs_tau0": 1.0101395415114063
+        }
+      }
+    },
+    {
+      "tau": 0.3,
+      "num_tiles": 167,
+      "micro_f1": 0.6509888388291495,
+      "micro_iou": 0.48256742239562733,
+      "precision": 0.6965248358370447,
+      "recall": 0.6110414052697616,
+      "boundary_f1_mean": 0.768341181541425,
+      "hd95_median": 20.779157362485833,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.32997505964633234,
+      "active_ratio_per_stage": [
+        0.3750818675149701,
+        0.3096989614520958,
+        0.29272899513473055
+      ],
+      "mean_total_gflops": 118.77524574122157,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 10.650988622761295,
+          "fps": 93.8879981397208,
+          "speedup_vs_tau0": 1.1462447246325527
+        },
+        "batch_4": {
+          "ms_per_image": 10.310553048794844,
+          "fps": 96.9880078466679,
+          "speedup_vs_tau0": 1.175681652712671
+        },
+        "batch_8": {
+          "ms_per_image": 11.433439999996153,
+          "fps": 87.46274087241778,
+          "speedup_vs_tau0": 1.132449420298855
+        }
+      }
+    },
+    {
+      "tau": 0.4,
+      "num_tiles": 167,
+      "micro_f1": 0.6495223769523345,
+      "micro_iou": 0.4809575263354138,
+      "precision": 0.6894065431932999,
+      "recall": 0.6140006595843871,
+      "boundary_f1_mean": 0.7636313137619858,
+      "hd95_median": 23.17261752992875,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.22837820452844312,
+      "active_ratio_per_stage": [
+        0.27456025449101795,
+        0.20789670658682635,
+        0.18982737649700598
+      ],
+      "mean_total_gflops": 105.01013326792813,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 10.223030538937254,
+          "fps": 97.81835202303486,
+          "speedup_vs_tau0": 1.194228998383745
+        },
+        "batch_4": {
+          "ms_per_image": 9.251756707316218,
+          "fps": 108.08758073039336,
+          "speedup_vs_tau0": 1.3102298765814782
+        },
+        "batch_8": {
+          "ms_per_image": 10.030185000005076,
+          "fps": 99.69905839219255,
+          "speedup_vs_tau0": 1.2908827205092261
+        }
+      }
+    },
+    {
+      "tau": 0.5,
+      "num_tiles": 167,
+      "micro_f1": 0.6467975938243988,
+      "micro_iou": 0.4779754978801492,
+      "precision": 0.6839520202151715,
+      "recall": 0.6134718709681036,
+      "boundary_f1_mean": 0.7582268773999798,
+      "hd95_median": 22.200679006599255,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.13542348895958084,
+      "active_ratio_per_stage": [
+        0.17898577844311378,
+        0.11688342065868264,
+        0.09789015718562874
+      ],
+      "mean_total_gflops": 92.8743334844551,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 9.675617964069874,
+          "fps": 103.35257176476696,
+          "speedup_vs_tau0": 1.2617942922403407
+        },
+        "batch_4": {
+          "ms_per_image": 8.336962804894094,
+          "fps": 119.94775836266948,
+          "speedup_vs_tau0": 1.4539980964857835
+        },
+        "batch_8": {
+          "ms_per_image": 8.631661250001343,
+          "fps": 115.85255387540195,
+          "speedup_vs_tau0": 1.5000348281757896
+        }
+      }
+    },
+    {
+      "tau": 0.6,
+      "num_tiles": 167,
+      "micro_f1": 0.6367259624777035,
+      "micro_iou": 0.4670564721051469,
+      "precision": 0.668950131071577,
+      "recall": 0.6074636738102956,
+      "boundary_f1_mean": 0.7547540842113156,
+      "hd95_median": 21.965856099730654,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.06557441757110778,
+      "active_ratio_per_stage": [
+        0.09917664670658682,
+        0.05174026946107784,
+        0.035922296032934134
+      ],
+      "mean_total_gflops": 84.17266433532933,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 10.125956287410446,
+          "fps": 98.75610476842522,
+          "speedup_vs_tau0": 1.2056776836120078
+        },
+        "batch_4": {
+          "ms_per_image": 8.005124390232284,
+          "fps": 124.91998265763152,
+          "speedup_vs_tau0": 1.5142710416317529
+        },
+        "batch_8": {
+          "ms_per_image": 7.737725624997438,
+          "fps": 129.2369422830667,
+          "speedup_vs_tau0": 1.6733331120178705
+        }
+      }
+    },
+    {
+      "tau": 0.7,
+      "num_tiles": 167,
+      "micro_f1": 0.6254047222847302,
+      "micro_iou": 0.45497371657221347,
+      "precision": 0.6548495485844196,
+      "recall": 0.5984938866990978,
+      "boundary_f1_mean": 0.7505960258501776,
+      "hd95_median": 21.744173861161208,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.024728375280688622,
+      "active_ratio_per_stage": [
+        0.04391022642215569,
+        0.01643782747005988,
+        0.008391420284431138
+      ],
+      "mean_total_gflops": 79.24200319846707,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 9.608981437120388,
+          "fps": 104.06930292704148,
+          "speedup_vs_tau0": 1.27054460463399
+        },
+        "batch_4": {
+          "ms_per_image": 7.846241463417622,
+          "fps": 127.44955717491081,
+          "speedup_vs_tau0": 1.5449343619242621
+        },
+        "batch_8": {
+          "ms_per_image": 7.395302500003709,
+          "fps": 135.22097304329316,
+          "speedup_vs_tau0": 1.7508131006150043
+        }
+      }
+    },
+    {
+      "tau": 0.8,
+      "num_tiles": 167,
+      "micro_f1": 0.6080076069537351,
+      "micro_iou": 0.43678946091304327,
+      "precision": 0.6417074227537017,
+      "recall": 0.5776707328580464,
+      "boundary_f1_mean": 0.7458060134782521,
+      "hd95_median": 22.923659658795863,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.006906109655688623,
+      "active_ratio_per_stage": [
+        0.014104603293413174,
+        0.0034852170658682636,
+        0.0012397080838323353
+      ],
+      "mean_total_gflops": 77.11362327607185,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 8.680371257485572,
+          "fps": 115.20244587898748,
+          "speedup_vs_tau0": 1.4064651336696317
+        },
+        "batch_4": {
+          "ms_per_image": 7.800794512194243,
+          "fps": 128.192070491896,
+          "speedup_vs_tau0": 1.5539350549280244
+        },
+        "batch_8": {
+          "ms_per_image": 7.373280000001614,
+          "fps": 135.6248508126344,
+          "speedup_vs_tau0": 1.7560424261678047
+        }
+      }
+    },
+    {
+      "tau": 0.9,
+      "num_tiles": 167,
+      "micro_f1": 0.5992652726138327,
+      "micro_iou": 0.4278221000003963,
+      "precision": 0.6515084439397555,
+      "recall": 0.5547786701993982,
+      "boundary_f1_mean": 0.7405593312595831,
+      "hd95_median": 25.029964086141668,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.0010408869760479042,
+      "active_ratio_per_stage": [
+        0.002339071856287425,
+        0.00042103293413173654,
+        2.3390718562874253e-05
+      ],
+      "mean_total_gflops": 76.38418105178442,
+      "gflops_tiles_counted": 167,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 7.081341916183916,
+          "fps": 141.21617227867068,
+          "speedup_vs_tau0": 1.724057341880283
+        },
+        "batch_4": {
+          "ms_per_image": 7.236844512191033,
+          "fps": 138.18177222343542,
+          "speedup_vs_tau0": 1.6750295005466058
+        },
+        "batch_8": {
+          "ms_per_image": 7.135423124987028,
+          "fps": 140.1458585543682,
+          "speedup_vs_tau0": 1.814579496298746
+        }
+      }
+    }
+  ],
+  "ablations": {
+    "entropy": {
+      "num_tiles": 167,
+      "micro_f1": 0.6467975938243988,
+      "micro_iou": 0.4779754978801492,
+      "precision": 0.6839520202151715,
+      "recall": 0.6134718709681036,
+      "boundary_f1_mean": 0.7582268773999798,
+      "hd95_median": 22.200679006599255,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.13542348895958084,
+      "active_ratio_per_stage": [
+        0.17898577844311378,
+        0.11688342065868264,
+        0.09789015718562874
+      ],
+      "mean_total_gflops": 92.8743334844551,
+      "gflops_tiles_counted": 167
+    },
+    "random": {
+      "num_tiles": 167,
+      "micro_f1": 0.6372136763850237,
+      "micro_iou": 0.46758150220845157,
+      "precision": 0.671851135599128,
+      "recall": 0.6059726020230368,
+      "boundary_f1_mean": 0.7534313008996039,
+      "hd95_median": 23.043396380615196,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.13542348895958084,
+      "active_ratio_per_stage": [
+        0.17898577844311378,
+        0.11688342065868264,
+        0.09789015718562874
+      ],
+      "mean_total_gflops": 92.8743334844551,
+      "gflops_tiles_counted": 167
+    },
+    "inverted_confidence": {
+      "num_tiles": 167,
+      "micro_f1": 0.600179856613611,
+      "micro_iou": 0.42875497930875583,
+      "precision": 0.6515253217358006,
+      "recall": 0.5563360741275688,
+      "boundary_f1_mean": 0.7400793584420668,
+      "hd95_median": 24.706555615733702,
+      "hd95_valid_tiles": 166,
+      "mean_active_ratio": 0.07380721954528444,
+      "active_ratio_per_stage": [
+        0.17898577844311378,
+        0.01554898016467066,
+        0.0034267402694610778
+      ],
+      "mean_total_gflops": 85.3764961954491,
+      "gflops_tiles_counted": 167
+    }
+  },
+  "latency_tiles": 167,
+  "ablation_tau": 0.5,
+  "per_tile": [
+    {
+      "tile_id": "23878975_15.tiff",
+      "gt_road_density_percent": 3.0147552490234375,
+      "mean_active_ratio": 0.14892578125,
+      "stage_active_ratios": [
+        0.1748046875,
+        0.1376953125,
+        0.126953125
+      ],
+      "tile_f1": 0.7241317257513047,
+      "gflops": 94.204090368
+    },
+    {
+      "tile_id": "22379005_15.tiff",
+      "gt_road_density_percent": 10.634231567382812,
+      "mean_active_ratio": 0.293212890625,
+      "stage_active_ratios": [
+        0.4033203125,
+        0.2412109375,
+        0.2060546875
+      ],
+      "tile_f1": 0.6834440335781006,
+      "gflops": 112.769415168
+    },
+    {
+      "tile_id": "10528735_15.tiff",
+      "gt_road_density_percent": 8.46405029296875,
+      "mean_active_ratio": 0.2642822265625,
+      "stage_active_ratios": [
+        0.2998046875,
+        0.25,
+        0.232421875
+      ],
+      "tile_f1": 0.7622278148593938,
+      "gflops": 108.82573056
+    },
+    {
+      "tile_id": "17728720_15.tiff",
+      "gt_road_density_percent": 1.3523101806640625,
+      "mean_active_ratio": 0.0284423828125,
+      "stage_active_ratios": [
+        0.0439453125,
+        0.0234375,
+        0.0126953125
+      ],
+      "tile_f1": 0.4564629529475392,
+      "gflops": 79.668552192
+    },
+    {
+      "tile_id": "22378990_15.tiff",
+      "gt_road_density_percent": 9.659957885742188,
+      "mean_active_ratio": 0.257080078125,
+      "stage_active_ratios": [
+        0.3583984375,
+        0.2119140625,
+        0.1728515625
+      ],
+      "tile_f1": 0.6896354919716916,
+      "gflops": 108.037361664
+    },
+    {
+      "tile_id": "23428900_15.tiff",
+      "gt_road_density_percent": 9.720993041992188,
+      "mean_active_ratio": 0.238525390625,
+      "stage_active_ratios": [
+        0.35546875,
+        0.181640625,
+        0.1484375
+      ],
+      "tile_f1": 0.7103946180982853,
+      "gflops": 105.698817024
+    },
+    {
+      "tile_id": "18178975_15.tiff",
+      "gt_road_density_percent": 2.96783447265625,
+      "mean_active_ratio": 0.0489501953125,
+      "stage_active_ratios": [
+        0.0634765625,
+        0.041015625,
+        0.0390625
+      ],
+      "tile_f1": 0.5643390425999122,
+      "gflops": 82.087828992
+    },
+    {
+      "tile_id": "17428960_15.tiff",
+      "gt_road_density_percent": 7.715606689453125,
+      "mean_active_ratio": 0.238525390625,
+      "stage_active_ratios": [
+        0.30078125,
+        0.2109375,
+        0.1865234375
+      ],
+      "tile_f1": 0.6622996117291156,
+      "gflops": 105.545293824
+    },
+    {
+      "tile_id": "20878900_15.tiff",
+      "gt_road_density_percent": 1.6132354736328125,
+      "mean_active_ratio": 0.0635986328125,
+      "stage_active_ratios": [
+        0.0986328125,
+        0.044921875,
+        0.0390625
+      ],
+      "tile_f1": 0.6026785714285714,
+      "gflops": 83.84563968
+    },
+    {
+      "tile_id": "10528765_15.tiff",
+      "gt_road_density_percent": 3.4854888916015625,
+      "mean_active_ratio": 0.1668701171875,
+      "stage_active_ratios": [
+        0.189453125,
+        0.1611328125,
+        0.1416015625
+      ],
+      "tile_f1": 0.7916514859730391,
+      "gflops": 96.430542336
+    },
+    {
+      "tile_id": "21928915_15.tiff",
+      "gt_road_density_percent": 2.6607513427734375,
+      "mean_active_ratio": 0.051025390625,
+      "stage_active_ratios": [
+        0.0791015625,
+        0.0380859375,
+        0.0283203125
+      ],
+      "tile_f1": 0.5861627162075592,
+      "gflops": 82.343227392
+    },
+    {
+      "tile_id": "24328885_15.tiff",
+      "gt_road_density_percent": 6.9225311279296875,
+      "mean_active_ratio": 0.0162353515625,
+      "stage_active_ratios": [
+        0.01953125,
+        0.0146484375,
+        0.013671875
+      ],
+      "tile_f1": 0.0702200857721853,
+      "gflops": 78.23426304
+    },
+    {
+      "tile_id": "11128855_15.tiff",
+      "gt_road_density_percent": 6.35223388671875,
+      "mean_active_ratio": 0.191650390625,
+      "stage_active_ratios": [
+        0.275390625,
+        0.1484375,
+        0.130859375
+      ],
+      "tile_f1": 0.7265185375735554,
+      "gflops": 99.634732032
+    },
+    {
+      "tile_id": "24028525_15.tiff",
+      "gt_road_density_percent": 1.2241363525390625,
+      "mean_active_ratio": 0.0401611328125,
+      "stage_active_ratios": [
+        0.0546875,
+        0.0322265625,
+        0.0302734375
+      ],
+      "tile_f1": 0.567287784679089,
+      "gflops": 81.047960064
+    },
+    {
+      "tile_id": "11128945_15.tiff",
+      "gt_road_density_percent": 0.3101348876953125,
+      "mean_active_ratio": 0.0,
+      "stage_active_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.0766488413547237,
+      "gflops": 76.230438912
+    },
+    {
+      "tile_id": "26129290_15.tiff",
+      "gt_road_density_percent": 0.2773284912109375,
+      "mean_active_ratio": 0.0020751953125,
+      "stage_active_ratios": [
+        0.00390625,
+        0.0009765625,
+        0.0009765625
+      ],
+      "tile_f1": 0.4916129032258065,
+      "gflops": 76.584632832
+    },
+    {
+      "tile_id": "25529260_15.tiff",
+      "gt_road_density_percent": 4.0050506591796875,
+      "mean_active_ratio": 0.0516357421875,
+      "stage_active_ratios": [
+        0.0673828125,
+        0.046875,
+        0.03515625
+      ],
+      "tile_f1": 0.47729610580455545,
+      "gflops": 82.407455232
+    },
+    {
+      "tile_id": "11278780_15.tiff",
+      "gt_road_density_percent": 7.6351165771484375,
+      "mean_active_ratio": 0.260498046875,
+      "stage_active_ratios": [
+        0.3037109375,
+        0.2412109375,
+        0.224609375
+      ],
+      "tile_f1": 0.740681020582377,
+      "gflops": 108.344761344
+    },
+    {
+      "tile_id": "23878810_15.tiff",
+      "gt_road_density_percent": 6.636810302734375,
+      "mean_active_ratio": 0.156494140625,
+      "stage_active_ratios": [
+        0.2275390625,
+        0.1259765625,
+        0.095703125
+      ],
+      "tile_f1": 0.6886492943136454,
+      "gflops": 95.212545024
+    },
+    {
+      "tile_id": "24029185_15.tiff",
+      "gt_road_density_percent": 6.568145751953125,
+      "mean_active_ratio": 0.138916015625,
+      "stage_active_ratios": [
+        0.1767578125,
+        0.1201171875,
+        0.1103515625
+      ],
+      "tile_f1": 0.5983341045812124,
+      "gflops": 92.980248576
+    },
+    {
+      "tile_id": "12628750_15.tiff",
+      "gt_road_density_percent": 1.6292572021484375,
+      "mean_active_ratio": 0.056884765625,
+      "stage_active_ratios": [
+        0.068359375,
+        0.05078125,
+        0.048828125
+      ],
+      "tile_f1": 0.691698243196693,
+      "gflops": 83.028790272
+    },
+    {
+      "tile_id": "24329170_15.tiff",
+      "gt_road_density_percent": 5.2585601806640625,
+      "mean_active_ratio": 0.1424560546875,
+      "stage_active_ratios": [
+        0.2314453125,
+        0.09375,
+        0.08203125
+      ],
+      "tile_f1": 0.7190445788109814,
+      "gflops": 93.517122048
+    },
+    {
+      "tile_id": "22379395_15.tiff",
+      "gt_road_density_percent": 7.8739166259765625,
+      "mean_active_ratio": 0.277587890625,
+      "stage_active_ratios": [
+        0.3291015625,
+        0.2685546875,
+        0.2138671875
+      ],
+      "tile_f1": 0.8070125562662877,
+      "gflops": 110.587140096
+    },
+    {
+      "tile_id": "26878675_15.tiff",
+      "gt_road_density_percent": 1.2920379638671875,
+      "mean_active_ratio": 0.002685546875,
+      "stage_active_ratios": [
+        0.00390625,
+        0.001953125,
+        0.001953125
+      ],
+      "tile_f1": 0.0,
+      "gflops": 76.655490048
+    },
+    {
+      "tile_id": "10828855_15.tiff",
+      "gt_road_density_percent": 6.0527801513671875,
+      "mean_active_ratio": 0.04736328125,
+      "stage_active_ratios": [
+        0.052734375,
+        0.046875,
+        0.0400390625
+      ],
+      "tile_f1": 0.19422964108580876,
+      "gflops": 81.897126912
+    },
+    {
+      "tile_id": "22679470_15.tiff",
+      "gt_road_density_percent": 1.792144775390625,
+      "mean_active_ratio": 0.0897216796875,
+      "stage_active_ratios": [
+        0.12109375,
+        0.0791015625,
+        0.05859375
+      ],
+      "tile_f1": 0.7796154641306595,
+      "gflops": 86.977325568
+    },
+    {
+      "tile_id": "22978840_15.tiff",
+      "gt_road_density_percent": 5.3295135498046875,
+      "mean_active_ratio": 0.1185302734375,
+      "stage_active_ratios": [
+        0.138671875,
+        0.1083984375,
+        0.103515625
+      ],
+      "tile_f1": 0.59530723273589,
+      "gflops": 90.463738368
+    },
+    {
+      "tile_id": "26128705_15.tiff",
+      "gt_road_density_percent": 2.9857635498046875,
+      "mean_active_ratio": 0.00439453125,
+      "stage_active_ratios": [
+        0.01171875,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.26969578783151327,
+      "gflops": 76.784090112
+    },
+    {
+      "tile_id": "18178885_15.tiff",
+      "gt_road_density_percent": 2.7553558349609375,
+      "mean_active_ratio": 0.0738525390625,
+      "stage_active_ratios": [
+        0.1103515625,
+        0.0546875,
+        0.0478515625
+      ],
+      "tile_f1": 0.5314307751639028,
+      "gflops": 85.073263104
+    },
+    {
+      "tile_id": "24929275_15.tiff",
+      "gt_road_density_percent": 1.20391845703125,
+      "mean_active_ratio": 0.0458984375,
+      "stage_active_ratios": [
+        0.0625,
+        0.037109375,
+        0.0341796875
+      ],
+      "tile_f1": 0.6077028467042168,
+      "gflops": 81.727331328
+    },
+    {
+      "tile_id": "10978645_15.tiff",
+      "gt_road_density_percent": 1.556396484375,
+      "mean_active_ratio": 0.0980224609375,
+      "stage_active_ratios": [
+        0.1259765625,
+        0.083984375,
+        0.0771484375
+      ],
+      "tile_f1": 0.467680608365019,
+      "gflops": 87.975931392
+    },
+    {
+      "tile_id": "22829410_15.tiff",
+      "gt_road_density_percent": 10.584640502929688,
+      "mean_active_ratio": 0.42431640625,
+      "stage_active_ratios": [
+        0.53125,
+        0.396484375,
+        0.3056640625
+      ],
+      "tile_f1": 0.7890559732664996,
+      "gflops": 130.420399104
+    },
+    {
+      "tile_id": "23879005_15.tiff",
+      "gt_road_density_percent": 1.465606689453125,
+      "mean_active_ratio": 0.06884765625,
+      "stage_active_ratios": [
+        0.087890625,
+        0.060546875,
+        0.052734375
+      ],
+      "tile_f1": 0.3655824298026133,
+      "gflops": 84.459257856
+    },
+    {
+      "tile_id": "23728930_15.tiff",
+      "gt_road_density_percent": 12.1551513671875,
+      "mean_active_ratio": 0.39404296875,
+      "stage_active_ratios": [
+        0.5400390625,
+        0.3271484375,
+        0.275390625
+      ],
+      "tile_f1": 0.7214709193245779,
+      "gflops": 126.400948224
+    },
+    {
+      "tile_id": "23878525_15.tiff",
+      "gt_road_density_percent": 2.36663818359375,
+      "mean_active_ratio": 0.0396728515625,
+      "stage_active_ratios": [
+        0.0517578125,
+        0.037109375,
+        0.025390625
+      ],
+      "tile_f1": 0.45949703020346266,
+      "gflops": 80.989822464
+    },
+    {
+      "tile_id": "22529020_15.tiff",
+      "gt_road_density_percent": 11.456298828125,
+      "mean_active_ratio": 0.4156494140625,
+      "stage_active_ratios": [
+        0.580078125,
+        0.3349609375,
+        0.2900390625
+      ],
+      "tile_f1": 0.5584190332696789,
+      "gflops": 129.444432384
+    },
+    {
+      "tile_id": "22978975_15.tiff",
+      "gt_road_density_percent": 8.271408081054688,
+      "mean_active_ratio": 0.26220703125,
+      "stage_active_ratios": [
+        0.3662109375,
+        0.2080078125,
+        0.1875
+      ],
+      "tile_f1": 0.7104856776214195,
+      "gflops": 108.705030144
+    },
+    {
+      "tile_id": "18028825_15.tiff",
+      "gt_road_density_percent": 2.8961181640625,
+      "mean_active_ratio": 0.0,
+      "stage_active_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.0,
+      "gflops": 76.230438912
+    },
+    {
+      "tile_id": "22828915_15.tiff",
+      "gt_road_density_percent": 8.091354370117188,
+      "mean_active_ratio": 0.31494140625,
+      "stage_active_ratios": [
+        0.4208984375,
+        0.2705078125,
+        0.22265625
+      ],
+      "tile_f1": 0.6875643633988898,
+      "gflops": 115.62104832
+    },
+    {
+      "tile_id": "11278810_15.tiff",
+      "gt_road_density_percent": 1.35955810546875,
+      "mean_active_ratio": 0.02294921875,
+      "stage_active_ratios": [
+        0.025390625,
+        0.021484375,
+        0.021484375
+      ],
+      "tile_f1": 0.5319900562606307,
+      "gflops": 79.01988864
+    },
+    {
+      "tile_id": "24778825_15.tiff",
+      "gt_road_density_percent": 3.037261962890625,
+      "mean_active_ratio": 0.1015625,
+      "stage_active_ratios": [
+        0.142578125,
+        0.08203125,
+        0.0693359375
+      ],
+      "tile_f1": 0.6164838255977496,
+      "gflops": 88.419228672
+    },
+    {
+      "tile_id": "99238675_15.tiff",
+      "gt_road_density_percent": 0.8697509765625,
+      "mean_active_ratio": 0.0003662109375,
+      "stage_active_ratios": [
+        0.0009765625,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.0,
+      "gflops": 76.315411968
+    },
+    {
+      "tile_id": "18028885_15.tiff",
+      "gt_road_density_percent": 3.8333892822265625,
+      "mean_active_ratio": 0.1453857421875,
+      "stage_active_ratios": [
+        0.189453125,
+        0.1240234375,
+        0.111328125
+      ],
+      "tile_f1": 0.7092413236481033,
+      "gflops": 93.786395136
+    },
+    {
+      "tile_id": "21328870_15.tiff",
+      "gt_road_density_percent": 1.5289306640625,
+      "mean_active_ratio": 0.01123046875,
+      "stage_active_ratios": [
+        0.01953125,
+        0.0078125,
+        0.00390625
+      ],
+      "tile_f1": 0.2812186139939739,
+      "gflops": 77.651023872
+    },
+    {
+      "tile_id": "24778915_15.tiff",
+      "gt_road_density_percent": 0.5718231201171875,
+      "mean_active_ratio": 0.0032958984375,
+      "stage_active_ratios": [
+        0.00390625,
+        0.0029296875,
+        0.0029296875
+      ],
+      "tile_f1": 0.0,
+      "gflops": 76.726377984
+    },
+    {
+      "tile_id": "20428960_15.tiff",
+      "gt_road_density_percent": 3.4542083740234375,
+      "mean_active_ratio": 0.1214599609375,
+      "stage_active_ratios": [
+        0.173828125,
+        0.0986328125,
+        0.0771484375
+      ],
+      "tile_f1": 0.735966735966736,
+      "gflops": 90.859605504
+    },
+    {
+      "tile_id": "23729095_15.tiff",
+      "gt_road_density_percent": 10.766983032226562,
+      "mean_active_ratio": 0.36328125,
+      "stage_active_ratios": [
+        0.5185546875,
+        0.2880859375,
+        0.2431640625
+      ],
+      "tile_f1": 0.761587002248495,
+      "gflops": 122.272361472
+    },
+    {
+      "tile_id": "10228720_15.tiff",
+      "gt_road_density_percent": 2.4169921875,
+      "mean_active_ratio": 0.0721435546875,
+      "stage_active_ratios": [
+        0.09375,
+        0.0654296875,
+        0.0498046875
+      ],
+      "tile_f1": 0.7364598624739241,
+      "gflops": 84.855940608
+    },
+    {
+      "tile_id": "23429125_15.tiff",
+      "gt_road_density_percent": 8.709335327148438,
+      "mean_active_ratio": 0.1890869140625,
+      "stage_active_ratios": [
+        0.287109375,
+        0.1416015625,
+        0.11328125
+      ],
+      "tile_f1": 0.5891163528029081,
+      "gflops": 99.35423232
+    },
+    {
+      "tile_id": "20278915_15.tiff",
+      "gt_road_density_percent": 2.2624969482421875,
+      "mean_active_ratio": 0.0799560546875,
+      "stage_active_ratios": [
+        0.1259765625,
+        0.056640625,
+        0.0458984375
+      ],
+      "tile_f1": 0.7442274973669286,
+      "gflops": 85.817992704
+    },
+    {
+      "tile_id": "11728690_15.tiff",
+      "gt_road_density_percent": 4.2133331298828125,
+      "mean_active_ratio": 0.1011962890625,
+      "stage_active_ratios": [
+        0.1376953125,
+        0.087890625,
+        0.06640625
+      ],
+      "tile_f1": 0.7564678617036371,
+      "gflops": 88.370578944
+    },
+    {
+      "tile_id": "11728855_15.tiff",
+      "gt_road_density_percent": 1.5499114990234375,
+      "mean_active_ratio": 0.0299072265625,
+      "stage_active_ratios": [
+        0.0380859375,
+        0.025390625,
+        0.0244140625
+      ],
+      "tile_f1": 0.6877648305084746,
+      "gflops": 79.837567488
+    },
+    {
+      "tile_id": "15928870_15.tiff",
+      "gt_road_density_percent": 2.2937774658203125,
+      "mean_active_ratio": 0.072265625,
+      "stage_active_ratios": [
+        0.08203125,
+        0.068359375,
+        0.0634765625
+      ],
+      "tile_f1": 0.6840480274442539,
+      "gflops": 84.863947776
+    },
+    {
+      "tile_id": "22979050_15.tiff",
+      "gt_road_density_percent": 13.917160034179688,
+      "mean_active_ratio": 0.3546142578125,
+      "stage_active_ratios": [
+        0.451171875,
+        0.3115234375,
+        0.2744140625
+      ],
+      "tile_f1": 0.59025916665419,
+      "gflops": 120.875352576
+    },
+    {
+      "tile_id": "24778855_15.tiff",
+      "gt_road_density_percent": 7.8800201416015625,
+      "mean_active_ratio": 0.226318359375,
+      "stage_active_ratios": [
+        0.3125,
+        0.1953125,
+        0.1435546875
+      ],
+      "tile_f1": 0.6213428866091298,
+      "gflops": 104.045832192
+    },
+    {
+      "tile_id": "10828810_15.tiff",
+      "gt_road_density_percent": 8.7066650390625,
+      "mean_active_ratio": 0.2427978515625,
+      "stage_active_ratios": [
+        0.2939453125,
+        0.224609375,
+        0.193359375
+      ],
+      "tile_f1": 0.7225560670309984,
+      "gflops": 106.075958784
+    },
+    {
+      "tile_id": "17578960_15.tiff",
+      "gt_road_density_percent": 9.15374755859375,
+      "mean_active_ratio": 0.2232666015625,
+      "stage_active_ratios": [
+        0.3232421875,
+        0.17578125,
+        0.14453125
+      ],
+      "tile_f1": 0.7170947893808356,
+      "gflops": 103.689537024
+    },
+    {
+      "tile_id": "23429170_15.tiff",
+      "gt_road_density_percent": 8.083724975585938,
+      "mean_active_ratio": 0.0972900390625,
+      "stage_active_ratios": [
+        0.1572265625,
+        0.06640625,
+        0.0537109375
+      ],
+      "tile_f1": 0.3771574833108505,
+      "gflops": 87.9312
+    },
+    {
+      "tile_id": "22528990_15.tiff",
+      "gt_road_density_percent": 10.942840576171875,
+      "mean_active_ratio": 0.2691650390625,
+      "stage_active_ratios": [
+        0.3681640625,
+        0.224609375,
+        0.1875
+      ],
+      "tile_f1": 0.6938941847691272,
+      "gflops": 109.595555328
+    },
+    {
+      "tile_id": "25829290_15.tiff",
+      "gt_road_density_percent": 0.5908966064453125,
+      "mean_active_ratio": 0.0,
+      "stage_active_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.0,
+      "gflops": 76.230438912
+    },
+    {
+      "tile_id": "23579110_15.tiff",
+      "gt_road_density_percent": 11.621475219726562,
+      "mean_active_ratio": 0.180908203125,
+      "stage_active_ratios": [
+        0.259765625,
+        0.146484375,
+        0.1142578125
+      ],
+      "tile_f1": 0.40988521902084796,
+      "gflops": 98.275866624
+    },
+    {
+      "tile_id": "23728795_15.tiff",
+      "gt_road_density_percent": 6.140899658203125,
+      "mean_active_ratio": 0.2099609375,
+      "stage_active_ratios": [
+        0.296875,
+        0.1640625,
+        0.1484375
+      ],
+      "tile_f1": 0.7303659253301988,
+      "gflops": 101.956706304
+    },
+    {
+      "tile_id": "21329005_15.tiff",
+      "gt_road_density_percent": 3.0490875244140625,
+      "mean_active_ratio": 0.0479736328125,
+      "stage_active_ratios": [
+        0.068359375,
+        0.0400390625,
+        0.029296875
+      ],
+      "tile_f1": 0.5003904419803217,
+      "gflops": 81.975694848
+    },
+    {
+      "tile_id": "17278780_15.tiff",
+      "gt_road_density_percent": 0.8403778076171875,
+      "mean_active_ratio": 0.0,
+      "stage_active_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.0,
+      "gflops": 76.230438912
+    },
+    {
+      "tile_id": "22678975_15.tiff",
+      "gt_road_density_percent": 6.9179534912109375,
+      "mean_active_ratio": 0.2264404296875,
+      "stage_active_ratios": [
+        0.302734375,
+        0.1904296875,
+        0.166015625
+      ],
+      "tile_f1": 0.6122461099893098,
+      "gflops": 104.028504576
+    },
+    {
+      "tile_id": "23129065_15.tiff",
+      "gt_road_density_percent": 12.291717529296875,
+      "mean_active_ratio": 0.2288818359375,
+      "stage_active_ratios": [
+        0.3505859375,
+        0.16796875,
+        0.1376953125
+      ],
+      "tile_f1": 0.49371996284479625,
+      "gflops": 104.480687616
+    },
+    {
+      "tile_id": "10378675_15.tiff",
+      "gt_road_density_percent": 2.08587646484375,
+      "mean_active_ratio": 0.06298828125,
+      "stage_active_ratios": [
+        0.0751953125,
+        0.0595703125,
+        0.0498046875
+      ],
+      "tile_f1": 0.6057441253263708,
+      "gflops": 83.756387328
+    },
+    {
+      "tile_id": "21778945_15.tiff",
+      "gt_road_density_percent": 7.5428009033203125,
+      "mean_active_ratio": 0.0416259765625,
+      "stage_active_ratios": [
+        0.0546875,
+        0.0341796875,
+        0.033203125
+      ],
+      "tile_f1": 0.21725132750763054,
+      "gflops": 81.220357632
+    },
+    {
+      "tile_id": "22378915_15.tiff",
+      "gt_road_density_percent": 6.743621826171875,
+      "mean_active_ratio": 0.1959228515625,
+      "stage_active_ratios": [
+        0.2470703125,
+        0.185546875,
+        0.134765625
+      ],
+      "tile_f1": 0.6827899668929914,
+      "gflops": 100.113882624
+    },
+    {
+      "tile_id": "20278900_15.tiff",
+      "gt_road_density_percent": 4.5116424560546875,
+      "mean_active_ratio": 0.1495361328125,
+      "stage_active_ratios": [
+        0.2001953125,
+        0.12890625,
+        0.1044921875
+      ],
+      "tile_f1": 0.7258540700126529,
+      "gflops": 94.310803968
+    },
+    {
+      "tile_id": "24329110_15.tiff",
+      "gt_road_density_percent": 3.045654296875,
+      "mean_active_ratio": 0.017333984375,
+      "stage_active_ratios": [
+        0.0234375,
+        0.013671875,
+        0.013671875
+      ],
+      "tile_f1": 0.08298755186721991,
+      "gflops": 78.36307968
+    },
+    {
+      "tile_id": "10828750_15.tiff",
+      "gt_road_density_percent": 9.243011474609375,
+      "mean_active_ratio": 0.224609375,
+      "stage_active_ratios": [
+        0.28125,
+        0.20703125,
+        0.166015625
+      ],
+      "tile_f1": 0.7295899963929301,
+      "gflops": 103.758587904
+    },
+    {
+      "tile_id": "21629020_15.tiff",
+      "gt_road_density_percent": 5.511474609375,
+      "mean_active_ratio": 0.093994140625,
+      "stage_active_ratios": [
+        0.130859375,
+        0.078125,
+        0.0625
+      ],
+      "tile_f1": 0.6093684491367153,
+      "gflops": 87.49834752
+    },
+    {
+      "tile_id": "16228840_15.tiff",
+      "gt_road_density_percent": 1.7086029052734375,
+      "mean_active_ratio": 0.062744140625,
+      "stage_active_ratios": [
+        0.0712890625,
+        0.0615234375,
+        0.0517578125
+      ],
+      "tile_f1": 0.7675675675675676,
+      "gflops": 83.726094336
+    },
+    {
+      "tile_id": "22828975_15.tiff",
+      "gt_road_density_percent": 8.015823364257812,
+      "mean_active_ratio": 0.2740478515625,
+      "stage_active_ratios": [
+        0.35546875,
+        0.2392578125,
+        0.2041015625
+      ],
+      "tile_f1": 0.7239512855209743,
+      "gflops": 110.18080512
+    },
+    {
+      "tile_id": "17428915_15.tiff",
+      "gt_road_density_percent": 10.705184936523438,
+      "mean_active_ratio": 0.3001708984375,
+      "stage_active_ratios": [
+        0.39453125,
+        0.2568359375,
+        0.2236328125
+      ],
+      "tile_f1": 0.5636563507294442,
+      "gflops": 113.632753152
+    },
+    {
+      "tile_id": "23578795_15.tiff",
+      "gt_road_density_percent": 5.84564208984375,
+      "mean_active_ratio": 0.150146484375,
+      "stage_active_ratios": [
+        0.201171875,
+        0.126953125,
+        0.1083984375
+      ],
+      "tile_f1": 0.739951573849879,
+      "gflops": 94.385928192
+    },
+    {
+      "tile_id": "24179035_15.tiff",
+      "gt_road_density_percent": 5.9864044189453125,
+      "mean_active_ratio": 0.2811279296875,
+      "stage_active_ratios": [
+        0.3515625,
+        0.2587890625,
+        0.208984375
+      ],
+      "tile_f1": 0.7271316827202793,
+      "gflops": 111.08252928
+    },
+    {
+      "tile_id": "17578735_15.tiff",
+      "gt_road_density_percent": 2.166748046875,
+      "mean_active_ratio": 0.036376953125,
+      "stage_active_ratios": [
+        0.046875,
+        0.03125,
+        0.0283203125
+      ],
+      "tile_f1": 0.7390018815518322,
+      "gflops": 80.599922688
+    },
+    {
+      "tile_id": "22528945_15.tiff",
+      "gt_road_density_percent": 5.1471710205078125,
+      "mean_active_ratio": 0.1397705078125,
+      "stage_active_ratios": [
+        0.1865234375,
+        0.125,
+        0.091796875
+      ],
+      "tile_f1": 0.6193280483201208,
+      "gflops": 93.101090304
+    },
+    {
+      "tile_id": "11578705_15.tiff",
+      "gt_road_density_percent": 5.05523681640625,
+      "mean_active_ratio": 0.1639404296875,
+      "stage_active_ratios": [
+        0.2001953125,
+        0.150390625,
+        0.1298828125
+      ],
+      "tile_f1": 0.8103701527614571,
+      "gflops": 96.078269952
+    },
+    {
+      "tile_id": "11428705_15.tiff",
+      "gt_road_density_percent": 8.511734008789062,
+      "mean_active_ratio": 0.27490234375,
+      "stage_active_ratios": [
+        0.37890625,
+        0.224609375,
+        0.1943359375
+      ],
+      "tile_f1": 0.8076948767617393,
+      "gflops": 110.355551232
+    },
+    {
+      "tile_id": "24479005_15.tiff",
+      "gt_road_density_percent": 3.008270263671875,
+      "mean_active_ratio": 0.0369873046875,
+      "stage_active_ratios": [
+        0.0390625,
+        0.0361328125,
+        0.03515625
+      ],
+      "tile_f1": 0.26737220447284343,
+      "gflops": 80.670214656
+    },
+    {
+      "tile_id": "21028960_15.tiff",
+      "gt_road_density_percent": 5.11932373046875,
+      "mean_active_ratio": 0.160888671875,
+      "stage_active_ratios": [
+        0.212890625,
+        0.134765625,
+        0.1220703125
+      ],
+      "tile_f1": 0.6836579484325728,
+      "gflops": 95.71915776
+    },
+    {
+      "tile_id": "11578855_15.tiff",
+      "gt_road_density_percent": 2.2552490234375,
+      "mean_active_ratio": 0.043212890625,
+      "stage_active_ratios": [
+        0.05078125,
+        0.0390625,
+        0.0380859375
+      ],
+      "tile_f1": 0.6802297284142899,
+      "gflops": 81.406181376
+    },
+    {
+      "tile_id": "21778900_15.tiff",
+      "gt_road_density_percent": 1.8451690673828125,
+      "mean_active_ratio": 0.0419921875,
+      "stage_active_ratios": [
+        0.056640625,
+        0.037109375,
+        0.02734375
+      ],
+      "tile_f1": 0.7295366401306389,
+      "gflops": 81.264685056
+    },
+    {
+      "tile_id": "12628765_15.tiff",
+      "gt_road_density_percent": 0.68817138671875,
+      "mean_active_ratio": 0.0126953125,
+      "stage_active_ratios": [
+        0.0224609375,
+        0.0068359375,
+        0.0068359375
+      ],
+      "tile_f1": 0.5274272469739892,
+      "gflops": 77.82222336
+    },
+    {
+      "tile_id": "10978840_15.tiff",
+      "gt_road_density_percent": 5.350494384765625,
+      "mean_active_ratio": 0.0869140625,
+      "stage_active_ratios": [
+        0.1259765625,
+        0.0654296875,
+        0.060546875
+      ],
+      "tile_f1": 0.4352236988941869,
+      "gflops": 86.645649408
+    },
+    {
+      "tile_id": "23278885_15.tiff",
+      "gt_road_density_percent": 5.600738525390625,
+      "mean_active_ratio": 0.1385498046875,
+      "stage_active_ratios": [
+        0.185546875,
+        0.1181640625,
+        0.0986328125
+      ],
+      "tile_f1": 0.7311783107403546,
+      "gflops": 92.948270592
+    },
+    {
+      "tile_id": "23578930_15.tiff",
+      "gt_road_density_percent": 11.345672607421875,
+      "mean_active_ratio": 0.4139404296875,
+      "stage_active_ratios": [
+        0.62109375,
+        0.3095703125,
+        0.259765625
+      ],
+      "tile_f1": 0.7734679391119174,
+      "gflops": 129.456910848
+    },
+    {
+      "tile_id": "25529245_15.tiff",
+      "gt_road_density_percent": 0.9639739990234375,
+      "mean_active_ratio": 0.016357421875,
+      "stage_active_ratios": [
+        0.0263671875,
+        0.0107421875,
+        0.009765625
+      ],
+      "tile_f1": 0.5586065573770492,
+      "gflops": 78.249913344
+    },
+    {
+      "tile_id": "22379410_15.tiff",
+      "gt_road_density_percent": 3.1368255615234375,
+      "mean_active_ratio": 0.114013671875,
+      "stage_active_ratios": [
+        0.1640625,
+        0.09765625,
+        0.0634765625
+      ],
+      "tile_f1": 0.7221528329737709,
+      "gflops": 89.949585408
+    },
+    {
+      "tile_id": "22379035_15.tiff",
+      "gt_road_density_percent": 8.276748657226562,
+      "mean_active_ratio": 0.2608642578125,
+      "stage_active_ratios": [
+        0.3466796875,
+        0.232421875,
+        0.1748046875
+      ],
+      "tile_f1": 0.7182229351870418,
+      "gflops": 108.488980992
+    },
+    {
+      "tile_id": "24779215_15.tiff",
+      "gt_road_density_percent": 4.106903076171875,
+      "mean_active_ratio": 0.230712890625,
+      "stage_active_ratios": [
+        0.3125,
+        0.19140625,
+        0.1669921875
+      ],
+      "tile_f1": 0.6774804001081374,
+      "gflops": 104.587948032
+    },
+    {
+      "tile_id": "12478750_15.tiff",
+      "gt_road_density_percent": 1.0334014892578125,
+      "mean_active_ratio": 0.02197265625,
+      "stage_active_ratios": [
+        0.033203125,
+        0.015625,
+        0.0146484375
+      ],
+      "tile_f1": 0.649412565979908,
+      "gflops": 78.907327488
+    },
+    {
+      "tile_id": "22529380_15.tiff",
+      "gt_road_density_percent": 3.9600372314453125,
+      "mean_active_ratio": 0.1414794921875,
+      "stage_active_ratios": [
+        0.1875,
+        0.1201171875,
+        0.1044921875
+      ],
+      "tile_f1": 0.4881555808420399,
+      "gflops": 93.30736896
+    },
+    {
+      "tile_id": "21028915_15.tiff",
+      "gt_road_density_percent": 5.4706573486328125,
+      "mean_active_ratio": 0.1583251953125,
+      "stage_active_ratios": [
+        0.19921875,
+        0.1455078125,
+        0.1162109375
+      ],
+      "tile_f1": 0.7924241376926799,
+      "gflops": 95.3874048
+    },
+    {
+      "tile_id": "24929200_15.tiff",
+      "gt_road_density_percent": 11.0687255859375,
+      "mean_active_ratio": 0.31201171875,
+      "stage_active_ratios": [
+        0.38671875,
+        0.28515625,
+        0.240234375
+      ],
+      "tile_f1": 0.6071171188718568,
+      "gflops": 115.145453568
+    },
+    {
+      "tile_id": "24329245_15.tiff",
+      "gt_road_density_percent": 5.9253692626953125,
+      "mean_active_ratio": 0.1331787109375,
+      "stage_active_ratios": [
+        0.171875,
+        0.1181640625,
+        0.09765625
+      ],
+      "tile_f1": 0.6984306800386499,
+      "gflops": 92.27666688
+    },
+    {
+      "tile_id": "25529275_15.tiff",
+      "gt_road_density_percent": 1.267242431640625,
+      "mean_active_ratio": 0.037841796875,
+      "stage_active_ratios": [
+        0.044921875,
+        0.03515625,
+        0.03125
+      ],
+      "tile_f1": 0.5727324586423275,
+      "gflops": 80.771767296
+    },
+    {
+      "tile_id": "17428885_15.tiff",
+      "gt_road_density_percent": 10.166549682617188,
+      "mean_active_ratio": 0.3275146484375,
+      "stage_active_ratios": [
+        0.384765625,
+        0.3037109375,
+        0.27734375
+      ],
+      "tile_f1": 0.6331945987683384,
+      "gflops": 117.158810112
+    },
+    {
+      "tile_id": "10228795_15.tiff",
+      "gt_road_density_percent": 0.662994384765625,
+      "mean_active_ratio": 0.0,
+      "stage_active_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.12354085603112841,
+      "gflops": 76.230438912
+    },
+    {
+      "tile_id": "20578990_15.tiff",
+      "gt_road_density_percent": 4.8309326171875,
+      "mean_active_ratio": 0.173583984375,
+      "stage_active_ratios": [
+        0.2392578125,
+        0.1474609375,
+        0.1142578125
+      ],
+      "tile_f1": 0.7096875244733338,
+      "gflops": 97.329997824
+    },
+    {
+      "tile_id": "23578525_15.tiff",
+      "gt_road_density_percent": 1.731109619140625,
+      "mean_active_ratio": 0.0587158203125,
+      "stage_active_ratios": [
+        0.064453125,
+        0.0556640625,
+        0.0546875
+      ],
+      "tile_f1": 0.5884964682139253,
+      "gflops": 83.245137408
+    },
+    {
+      "tile_id": "24179020_15.tiff",
+      "gt_road_density_percent": 3.0078887939453125,
+      "mean_active_ratio": 0.1383056640625,
+      "stage_active_ratios": [
+        0.1796875,
+        0.1279296875,
+        0.091796875
+      ],
+      "tile_f1": 0.7544608904229801,
+      "gflops": 92.914109952
+    },
+    {
+      "tile_id": "22228945_15.tiff",
+      "gt_road_density_percent": 9.36737060546875,
+      "mean_active_ratio": 0.2303466796875,
+      "stage_active_ratios": [
+        0.2890625,
+        0.2080078125,
+        0.17578125
+      ],
+      "tile_f1": 0.7339531709813623,
+      "gflops": 104.49268992
+    },
+    {
+      "tile_id": "11428735_15.tiff",
+      "gt_road_density_percent": 5.4882049560546875,
+      "mean_active_ratio": 0.2138671875,
+      "stage_active_ratios": [
+        0.302734375,
+        0.171875,
+        0.1435546875
+      ],
+      "tile_f1": 0.8390808487596872,
+      "gflops": 102.460038144
+    },
+    {
+      "tile_id": "23578570_15.tiff",
+      "gt_road_density_percent": 3.8417816162109375,
+      "mean_active_ratio": 0.0919189453125,
+      "stage_active_ratios": [
+        0.1181640625,
+        0.083984375,
+        0.064453125
+      ],
+      "tile_f1": 0.7455225178229873,
+      "gflops": 87.237809664
+    },
+    {
+      "tile_id": "16228825_15.tiff",
+      "gt_road_density_percent": 0.801849365234375,
+      "mean_active_ratio": 0.0140380859375,
+      "stage_active_ratios": [
+        0.0234375,
+        0.0087890625,
+        0.0078125
+      ],
+      "tile_f1": 0.6614314561364146,
+      "gflops": 77.978829312
+    },
+    {
+      "tile_id": "22378900_15.tiff",
+      "gt_road_density_percent": 3.5404205322265625,
+      "mean_active_ratio": 0.07177734375,
+      "stage_active_ratios": [
+        0.0966796875,
+        0.0712890625,
+        0.03515625
+      ],
+      "tile_f1": 0.6205910390848427,
+      "gflops": 84.818583552
+    },
+    {
+      "tile_id": "24028795_15.tiff",
+      "gt_road_density_percent": 3.19366455078125,
+      "mean_active_ratio": 0.09375,
+      "stage_active_ratios": [
+        0.142578125,
+        0.0703125,
+        0.0556640625
+      ],
+      "tile_f1": 0.7054151169387883,
+      "gflops": 87.48458496
+    },
+    {
+      "tile_id": "10678795_15.tiff",
+      "gt_road_density_percent": 7.72247314453125,
+      "mean_active_ratio": 0.2099609375,
+      "stage_active_ratios": [
+        0.2421875,
+        0.1953125,
+        0.18359375
+      ],
+      "tile_f1": 0.7271483089880247,
+      "gflops": 101.855514624
+    },
+    {
+      "tile_id": "18478795_15.tiff",
+      "gt_road_density_percent": 1.41754150390625,
+      "mean_active_ratio": 0.039794921875,
+      "stage_active_ratios": [
+        0.060546875,
+        0.033203125,
+        0.0185546875
+      ],
+      "tile_f1": 0.4683525362860991,
+      "gflops": 81.008941056
+    },
+    {
+      "tile_id": "17128960_15.tiff",
+      "gt_road_density_percent": 1.2874603271484375,
+      "mean_active_ratio": 0.0,
+      "stage_active_ratios": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tile_f1": 0.0,
+      "gflops": 76.230438912
+    },
+    {
+      "tile_id": "25379260_15.tiff",
+      "gt_road_density_percent": 5.0983428955078125,
+      "mean_active_ratio": 0.130859375,
+      "stage_active_ratios": [
+        0.185546875,
+        0.109375,
+        0.0810546875
+      ],
+      "tile_f1": 0.6733579231096609,
+      "gflops": 92.016380928
+    },
+    {
+      "tile_id": "21478900_15.tiff",
+      "gt_road_density_percent": 2.8133392333984375,
+      "mean_active_ratio": 0.0623779296875,
+      "stage_active_ratios": [
+        0.0791015625,
+        0.0625,
+        0.037109375
+      ],
+      "tile_f1": 0.6612661266126613,
+      "gflops": 83.687760384
+    },
+    {
+      "tile_id": "10828660_15.tiff",
+      "gt_road_density_percent": 1.641082763671875,
+      "mean_active_ratio": 0.073486328125,
+      "stage_active_ratios": [
+        0.099609375,
+        0.05859375,
+        0.056640625
+      ],
+      "tile_f1": 0.36672450004565793,
+      "gflops": 85.019163648
+    },
+    {
+      "tile_id": "23728510_15.tiff",
+      "gt_road_density_percent": 3.01971435546875,
+      "mean_active_ratio": 0.0467529296875,
+      "stage_active_ratios": [
+        0.0546875,
+        0.0439453125,
+        0.0390625
+      ],
+      "tile_f1": 0.6407629357561698,
+      "gflops": 81.825274368
+    },
+    {
+      "tile_id": "11728750_15.tiff",
+      "gt_road_density_percent": 7.8350067138671875,
+      "mean_active_ratio": 0.32373046875,
+      "stage_active_ratios": [
+        0.3798828125,
+        0.3056640625,
+        0.2666015625
+      ],
+      "tile_f1": 0.7984856061147225,
+      "gflops": 116.657562624
+    },
+    {
+      "tile_id": "24179050_15.tiff",
+      "gt_road_density_percent": 6.86798095703125,
+      "mean_active_ratio": 0.21337890625,
+      "stage_active_ratios": [
+        0.2822265625,
+        0.1826171875,
+        0.15625
+      ],
+      "tile_f1": 0.6717573331929012,
+      "gflops": 102.348767232
+    },
+    {
+      "tile_id": "20728975_15.tiff",
+      "gt_road_density_percent": 5.60302734375,
+      "mean_active_ratio": 0.2529296875,
+      "stage_active_ratios": [
+        0.318359375,
+        0.23046875,
+        0.1884765625
+      ],
+      "tile_f1": 0.8030328113101347,
+      "gflops": 107.409662976
+    },
+    {
+      "tile_id": "17878795_15.tiff",
+      "gt_road_density_percent": 1.5987396240234375,
+      "mean_active_ratio": 0.0181884765625,
+      "stage_active_ratios": [
+        0.03125,
+        0.0107421875,
+        0.009765625
+      ],
+      "tile_f1": 0.7609538353107013,
+      "gflops": 78.465068544
+    },
+    {
+      "tile_id": "10078690_15.tiff",
+      "gt_road_density_percent": 2.3220062255859375,
+      "mean_active_ratio": 0.0738525390625,
+      "stage_active_ratios": [
+        0.0888671875,
+        0.07421875,
+        0.05078125
+      ],
+      "tile_f1": 0.6698462297508428,
+      "gflops": 85.058090496
+    },
+    {
+      "tile_id": "17278900_15.tiff",
+      "gt_road_density_percent": 10.15167236328125,
+      "mean_active_ratio": 0.3565673828125,
+      "stage_active_ratios": [
+        0.4453125,
+        0.3291015625,
+        0.2646484375
+      ],
+      "tile_f1": 0.7218991506618716,
+      "gflops": 121.126107648
+    },
+    {
+      "tile_id": "10828705_15.tiff",
+      "gt_road_density_percent": 5.013275146484375,
+      "mean_active_ratio": 0.12109375,
+      "stage_active_ratios": [
+        0.1484375,
+        0.109375,
+        0.09765625
+      ],
+      "tile_f1": 0.7067480939195084,
+      "gflops": 90.782711808
+    },
+    {
+      "tile_id": "20578975_15.tiff",
+      "gt_road_density_percent": 5.1563262939453125,
+      "mean_active_ratio": 0.19775390625,
+      "stage_active_ratios": [
+        0.2763671875,
+        0.1630859375,
+        0.1318359375
+      ],
+      "tile_f1": 0.7424787567939983,
+      "gflops": 100.393810944
+    },
+    {
+      "tile_id": "23128900_15.tiff",
+      "gt_road_density_percent": 9.12322998046875,
+      "mean_active_ratio": 0.3682861328125,
+      "stage_active_ratios": [
+        0.5009765625,
+        0.326171875,
+        0.232421875
+      ],
+      "tile_f1": 0.7514073310128486,
+      "gflops": 122.873009664
+    },
+    {
+      "tile_id": "24179185_15.tiff",
+      "gt_road_density_percent": 8.003616333007812,
+      "mean_active_ratio": 0.244384765625,
+      "stage_active_ratios": [
+        0.2998046875,
+        0.2216796875,
+        0.1953125
+      ],
+      "tile_f1": 0.7575865762227776,
+      "gflops": 106.285943808
+    },
+    {
+      "tile_id": "10078735_15.tiff",
+      "gt_road_density_percent": 3.041839599609375,
+      "mean_active_ratio": 0.03076171875,
+      "stage_active_ratios": [
+        0.0361328125,
+        0.0283203125,
+        0.0263671875
+      ],
+      "tile_f1": 0.24406084430011965,
+      "gflops": 79.937461248
+    },
+    {
+      "tile_id": "24178495_15.tiff",
+      "gt_road_density_percent": 1.833343505859375,
+      "mean_active_ratio": 0.025390625,
+      "stage_active_ratios": [
+        0.033203125,
+        0.0234375,
+        0.0166015625
+      ],
+      "tile_f1": 0.6092590657330964,
+      "gflops": 79.307215872
+    },
+    {
+      "tile_id": "17728930_15.tiff",
+      "gt_road_density_percent": 7.0682525634765625,
+      "mean_active_ratio": 0.144287109375,
+      "stage_active_ratios": [
+        0.1689453125,
+        0.1318359375,
+        0.1259765625
+      ],
+      "tile_f1": 0.564388626800969,
+      "gflops": 93.629601792
+    },
+    {
+      "tile_id": "23129440_15.tiff",
+      "gt_road_density_percent": 3.1421661376953125,
+      "mean_active_ratio": 0.114990234375,
+      "stage_active_ratios": [
+        0.142578125,
+        0.103515625,
+        0.0908203125
+      ],
+      "tile_f1": 0.5799363978028332,
+      "gflops": 90.037764096
+    },
+    {
+      "tile_id": "11128645_15.tiff",
+      "gt_road_density_percent": 1.0284423828125,
+      "mean_active_ratio": 0.07275390625,
+      "stage_active_ratios": [
+        0.087890625,
+        0.068359375,
+        0.056640625
+      ],
+      "tile_f1": 0.6832024252445914,
+      "gflops": 84.924936192
+    },
+    {
+      "tile_id": "23578975_15.tiff",
+      "gt_road_density_percent": 11.282730102539062,
+      "mean_active_ratio": 0.2889404296875,
+      "stage_active_ratios": [
+        0.37890625,
+        0.2529296875,
+        0.2080078125
+      ],
+      "tile_f1": 0.5958675386113816,
+      "gflops": 112.150347264
+    },
+    {
+      "tile_id": "20578900_15.tiff",
+      "gt_road_density_percent": 3.8684844970703125,
+      "mean_active_ratio": 0.14453125,
+      "stage_active_ratios": [
+        0.1904296875,
+        0.1298828125,
+        0.09765625
+      ],
+      "tile_f1": 0.6136910904712762,
+      "gflops": 93.686827008
+    },
+    {
+      "tile_id": "24179260_15.tiff",
+      "gt_road_density_percent": 2.7912139892578125,
+      "mean_active_ratio": 0.064697265625,
+      "stage_active_ratios": [
+        0.0751953125,
+        0.0634765625,
+        0.05078125
+      ],
+      "tile_f1": 0.5705229793977813,
+      "gflops": 83.959938048
+    },
+    {
+      "tile_id": "10228765_15.tiff",
+      "gt_road_density_percent": 1.8520355224609375,
+      "mean_active_ratio": 0.02294921875,
+      "stage_active_ratios": [
+        0.025390625,
+        0.021484375,
+        0.021484375
+      ],
+      "tile_f1": 0.14955568160332766,
+      "gflops": 79.01988864
+    },
+    {
+      "tile_id": "26278735_15.tiff",
+      "gt_road_density_percent": 3.2039642333984375,
+      "mean_active_ratio": 0.0850830078125,
+      "stage_active_ratios": [
+        0.09765625,
+        0.0810546875,
+        0.072265625
+      ],
+      "tile_f1": 0.6122961104140527,
+      "gflops": 86.404142592
+    },
+    {
+      "tile_id": "23428825_15.tiff",
+      "gt_road_density_percent": 2.3456573486328125,
+      "mean_active_ratio": 0.099609375,
+      "stage_active_ratios": [
+        0.1240234375,
+        0.0908203125,
+        0.076171875
+      ],
+      "tile_f1": 0.8179298328977588,
+      "gflops": 88.16590848
+    },
+    {
+      "tile_id": "17578975_15.tiff",
+      "gt_road_density_percent": 6.8603515625,
+      "mean_active_ratio": 0.2083740234375,
+      "stage_active_ratios": [
+        0.267578125,
+        0.1943359375,
+        0.140625
+      ],
+      "tile_f1": 0.6424939082529929,
+      "gflops": 101.70309888
+    },
+    {
+      "tile_id": "17728945_15.tiff",
+      "gt_road_density_percent": 9.742355346679688,
+      "mean_active_ratio": 0.274658203125,
+      "stage_active_ratios": [
+        0.3212890625,
+        0.2529296875,
+        0.2373046875
+      ],
+      "tile_f1": 0.6638667226655467,
+      "gflops": 110.187497472
+    },
+    {
+      "tile_id": "26429260_15.tiff",
+      "gt_road_density_percent": 2.74810791015625,
+      "mean_active_ratio": 0.0865478515625,
+      "stage_active_ratios": [
+        0.1376953125,
+        0.0625,
+        0.0458984375
+      ],
+      "tile_f1": 0.44466158556445834,
+      "gflops": 86.619369984
+    },
+    {
+      "tile_id": "23728555_15.tiff",
+      "gt_road_density_percent": 1.519012451171875,
+      "mean_active_ratio": 0.0438232421875,
+      "stage_active_ratios": [
+        0.0595703125,
+        0.04296875,
+        0.021484375
+      ],
+      "tile_f1": 0.7106208311954849,
+      "gflops": 81.483108864
+    },
+    {
+      "tile_id": "10528675_15.tiff",
+      "gt_road_density_percent": 1.6170501708984375,
+      "mean_active_ratio": 0.052734375,
+      "stage_active_ratios": [
+        0.0751953125,
+        0.0419921875,
+        0.03515625
+      ],
+      "tile_f1": 0.6251493825521179,
+      "gflops": 82.541488128
+    },
+    {
+      "tile_id": "23728810_15.tiff",
+      "gt_road_density_percent": 6.0855865478515625,
+      "mean_active_ratio": 0.24169921875,
+      "stage_active_ratios": [
+        0.3310546875,
+        0.2041015625,
+        0.1640625
+      ],
+      "tile_f1": 0.7606576980568012,
+      "gflops": 106.020237312
+    },
+    {
+      "tile_id": "20879005_15.tiff",
+      "gt_road_density_percent": 2.04315185546875,
+      "mean_active_ratio": 0.0601806640625,
+      "stage_active_ratios": [
+        0.0791015625,
+        0.052734375,
+        0.04296875
+      ],
+      "tile_f1": 0.5906725176038371,
+      "gflops": 83.424978432
+    },
+    {
+      "tile_id": "22528870_15.tiff",
+      "gt_road_density_percent": 3.8547515869140625,
+      "mean_active_ratio": 0.100830078125,
+      "stage_active_ratios": [
+        0.126953125,
+        0.091796875,
+        0.0751953125
+      ],
+      "tile_f1": 0.5937082348103218,
+      "gflops": 88.315410432
+    },
+    {
+      "tile_id": "25079230_15.tiff",
+      "gt_road_density_percent": 7.9715728759765625,
+      "mean_active_ratio": 0.348876953125,
+      "stage_active_ratios": [
+        0.4697265625,
+        0.2919921875,
+        0.2529296875
+      ],
+      "tile_f1": 0.6377698156077951,
+      "gflops": 120.187963392
+    },
+    {
+      "tile_id": "12478720_15.tiff",
+      "gt_road_density_percent": 0.9632110595703125,
+      "mean_active_ratio": 0.0137939453125,
+      "stage_active_ratios": [
+        0.025390625,
+        0.0068359375,
+        0.0068359375
+      ],
+      "tile_f1": 0.19080403245635605,
+      "gflops": 77.95104
+    },
+    {
+      "tile_id": "16228900_15.tiff",
+      "gt_road_density_percent": 2.237701416015625,
+      "mean_active_ratio": 0.052001953125,
+      "stage_active_ratios": [
+        0.064453125,
+        0.046875,
+        0.041015625
+      ],
+      "tile_f1": 0.6042736798849394,
+      "gflops": 82.449079296
+    },
+    {
+      "tile_id": "18178930_15.tiff",
+      "gt_road_density_percent": 6.45904541015625,
+      "mean_active_ratio": 0.1724853515625,
+      "stage_active_ratios": [
+        0.205078125,
+        0.1650390625,
+        0.134765625
+      ],
+      "tile_f1": 0.7283965014577259,
+      "gflops": 97.141734912
+    },
+    {
+      "tile_id": "24179065_15.tiff",
+      "gt_road_density_percent": 7.1437835693359375,
+      "mean_active_ratio": 0.2459716796875,
+      "stage_active_ratios": [
+        0.298828125,
+        0.2275390625,
+        0.1943359375
+      ],
+      "tile_f1": 0.6219953546156755,
+      "gflops": 106.487391744
+    },
+    {
+      "tile_id": "17728870_15.tiff",
+      "gt_road_density_percent": 4.459381103515625,
+      "mean_active_ratio": 0.071533203125,
+      "stage_active_ratios": [
+        0.1025390625,
+        0.0556640625,
+        0.048828125
+      ],
+      "tile_f1": 0.4601749671221911,
+      "gflops": 84.789752832
+    },
+    {
+      "tile_id": "10978765_15.tiff",
+      "gt_road_density_percent": 9.004592895507812,
+      "mean_active_ratio": 0.2728271484375,
+      "stage_active_ratios": [
+        0.37109375,
+        0.2216796875,
+        0.2021484375
+      ],
+      "tile_f1": 0.7524053154641975,
+      "gflops": 110.065479168
+    },
+    {
+      "tile_id": "22079080_15.tiff",
+      "gt_road_density_percent": 7.6961517333984375,
+      "mean_active_ratio": 0.1591796875,
+      "stage_active_ratios": [
+        0.197265625,
+        0.138671875,
+        0.1328125
+      ],
+      "tile_f1": 0.5928173719376392,
+      "gflops": 95.486902272
+    },
+    {
+      "tile_id": "18178750_15.tiff",
+      "gt_road_density_percent": 1.0791778564453125,
+      "mean_active_ratio": 0.0037841796875,
+      "stage_active_ratios": [
+        0.0068359375,
+        0.001953125,
+        0.001953125
+      ],
+      "tile_f1": 0.30794520547945203,
+      "gflops": 76.783256064
+    },
+    {
+      "tile_id": "10978930_15.tiff",
+      "gt_road_density_percent": 1.7303466796875,
+      "mean_active_ratio": 0.0234375,
+      "stage_active_ratios": [
+        0.037109375,
+        0.015625,
+        0.0146484375
+      ],
+      "tile_f1": 0.5910261623966382,
+      "gflops": 79.07993088
+    },
+    {
+      "tile_id": "19078735_15.tiff",
+      "gt_road_density_percent": 1.636505126953125,
+      "mean_active_ratio": 0.014404296875,
+      "stage_active_ratios": [
+        0.0234375,
+        0.009765625,
+        0.0078125
+      ],
+      "tile_f1": 0.41556868090262,
+      "gflops": 78.021491712
+    },
+    {
+      "tile_id": "21928945_15.tiff",
+      "gt_road_density_percent": 9.591293334960938,
+      "mean_active_ratio": 0.0911865234375,
+      "stage_active_ratios": [
+        0.134765625,
+        0.0712890625,
+        0.0556640625
+      ],
+      "tile_f1": 0.45461196465754966,
+      "gflops": 87.167571456
+    },
+    {
+      "tile_id": "24929260_15.tiff",
+      "gt_road_density_percent": 2.5112152099609375,
+      "mean_active_ratio": 0.0665283203125,
+      "stage_active_ratios": [
+        0.09375,
+        0.0517578125,
+        0.0478515625
+      ],
+      "tile_f1": 0.5848962655601659,
+      "gflops": 84.187759104
+    },
+    {
+      "tile_id": "24029020_15.tiff",
+      "gt_road_density_percent": 2.9781341552734375,
+      "mean_active_ratio": 0.1024169921875,
+      "stage_active_ratios": [
+        0.123046875,
+        0.0947265625,
+        0.0830078125
+      ],
+      "tile_f1": 0.23154701718907988,
+      "gflops": 88.503320064
+    },
+    {
+      "tile_id": "21628960_15.tiff",
+      "gt_road_density_percent": 5.4874420166015625,
+      "mean_active_ratio": 0.1600341796875,
+      "stage_active_ratios": [
+        0.2021484375,
+        0.1484375,
+        0.1142578125
+      ],
+      "tile_f1": 0.7116665419441742,
+      "gflops": 95.602466304
+    },
+    {
+      "tile_id": "23878915_15.tiff",
+      "gt_road_density_percent": 10.123062133789062,
+      "mean_active_ratio": 0.214599609375,
+      "stage_active_ratios": [
+        0.3134765625,
+        0.1650390625,
+        0.140625
+      ],
+      "tile_f1": 0.5909006037219144,
+      "gflops": 102.581363712
+    },
+    {
+      "tile_id": "24628825_15.tiff",
+      "gt_road_density_percent": 7.59735107421875,
+      "mean_active_ratio": 0.170654296875,
+      "stage_active_ratios": [
+        0.224609375,
+        0.146484375,
+        0.1259765625
+      ],
+      "tile_f1": 0.6190767179601133,
+      "gflops": 96.93978624
+    },
+    {
+      "tile_id": "23729230_15.tiff",
+      "gt_road_density_percent": 2.887725830078125,
+      "mean_active_ratio": 0.06201171875,
+      "stage_active_ratios": [
+        0.0771484375,
+        0.0576171875,
+        0.0458984375
+      ],
+      "tile_f1": 0.5353441608662026,
+      "gflops": 83.641347072
+    },
+    {
+      "tile_id": "16078825_15.tiff",
+      "gt_road_density_percent": 0.948333740234375,
+      "mean_active_ratio": 0.0201416015625,
+      "stage_active_ratios": [
+        0.0224609375,
+        0.01953125,
+        0.017578125
+      ],
+      "tile_f1": 0.6340516404581634,
+      "gflops": 78.691044864
+    },
+    {
+      "tile_id": "11728660_15.tiff",
+      "gt_road_density_percent": 1.3946533203125,
+      "mean_active_ratio": 0.052734375,
+      "stage_active_ratios": [
+        0.064453125,
+        0.048828125,
+        0.041015625
+      ],
+      "tile_f1": 0.6419724770642202,
+      "gflops": 82.535860224
+    }
+  ],
+  "pearson_r_density_vs_active_ratio": 0.8793822613753836,
+  "parameters_millions": {
+    "encoder": 86.43456,
+    "aux_heads": 0.002307,
+    "total": 86.724596
+  },
+  "device": "cuda",
+  "args": {
+    "epochs": 25,
+    "aux_warmup_epochs": 3,
+    "aux_warmup_lr": 0.005,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "encoder_lr": 5e-05,
+    "decoder_lr": 0.0002,
+    "aux_lr": 0.001,
+    "layer_decay": 0.75,
+    "weight_decay": 0.05,
+    "warmup_epochs": 2,
+    "max_grad_norm": 1.0,
+    "train_tau": 0.5,
+    "aux_weight": 0.4,
+    "sparsity_weight": 0.01,
+    "sparsity_ramp_epochs": 5,
+    "drop_path_rate": 0.1,
+    "prune_after_blocks": [
+      2,
+      5,
+      8
+    ],
+    "last_layer_fusion": true,
+    "no_spatial_stem": false,
+    "backbone_name": "vit_base_patch16_224.mae",
+    "dense_checkpoint": "checkpoints/dense_vit_best.pt",
+    "no_warm_start": false,
+    "no_pretrained": false,
+    "seed": 67,
+    "deterministic": false,
+    "num_workers": 2,
+    "data_dir": "data/raw",
+    "splits_dir": "data/splits",
+    "resume": null,
+    "eval_only": false,
+    "checkpoint": null,
+    "eval_taus": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "latency_warmup": 20,
+    "latency_repeats": 3,
+    "smoke_test": false
+  }
+}

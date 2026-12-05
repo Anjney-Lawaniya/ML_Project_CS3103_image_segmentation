@@ -13,6 +13,17 @@ Tensor shapes for a 512x512 input (patch size 16, so a 32x32 grid, N = 1024):
     spatial tokens (no CLS)    [B, 1024, 768]
     feature map                [B, 768, 32, 32]
     decoder                    [B, 1, 512, 512]
+
+Optional convolutional spatial stem (use_spatial_stem=True, the default), run
+on the RGB input in parallel with the ViT encoder:
+
+    stem_s1                    [B, 24, 256, 256]
+    stem_s2                    [B, 48, 128, 128]
+
+The decoder concatenates stem_s2 when it reaches 128x128 and stem_s1 when it
+reaches 256x256. The final 256 -> 512 stage has no skip, so the decoder cannot
+bypass the ViT encoder. With use_spatial_stem=False the model is identical to
+the earlier stemless host (same parameter names, same state dict keys).
 """
 
 from __future__ import annotations
@@ -52,42 +63,106 @@ class DepthwiseSeparableBlock(nn.Module):
         return self.activation(self.normalization(feature_map))
 
 
-class UpsampleStage(nn.Module):
-    """Bilinear 2x upsample followed by a depthwise-separable block."""
+def _conv_bn_gelu(input_channels: int, output_channels: int, stride: int) -> nn.Sequential:
+    return nn.Sequential(
+        nn.Conv2d(
+            input_channels, output_channels, kernel_size=3, stride=stride,
+            padding=1, bias=False,
+        ),
+        nn.BatchNorm2d(output_channels),
+        nn.GELU(),
+    )
 
-    def __init__(self, input_channels: int, output_channels: int) -> None:
+
+class SpatialStem(nn.Module):
+    """Light 2-stage convolutional stem giving high-resolution edge features.
+
+    [B, 3, 512, 512] -> (s1 [B, 24, 256, 256], s2 [B, 48, 128, 128]).
+    """
+
+    S1_CHANNELS = 24
+    S2_CHANNELS = 48
+
+    def __init__(self, input_channels: int = 3) -> None:
+        super().__init__()
+        self.stem_s1 = nn.Sequential(
+            _conv_bn_gelu(input_channels, self.S1_CHANNELS, stride=2),
+            _conv_bn_gelu(self.S1_CHANNELS, self.S1_CHANNELS, stride=1),
+        )
+        self.stem_s2 = nn.Sequential(
+            _conv_bn_gelu(self.S1_CHANNELS, self.S2_CHANNELS, stride=2),
+            _conv_bn_gelu(self.S2_CHANNELS, self.S2_CHANNELS, stride=1),
+        )
+
+    def forward(self, images: Tensor) -> tuple[Tensor, Tensor]:
+        stem_1 = self.stem_s1(images)  # [B, 24, 256, 256]
+        stem_2 = self.stem_s2(stem_1)  # [B, 48, 128, 128]
+        return stem_1, stem_2
+
+
+class UpsampleStage(nn.Module):
+    """Bilinear 2x upsample, optional skip concat, depthwise-separable block."""
+
+    def __init__(
+        self, input_channels: int, output_channels: int, skip_channels: int = 0
+    ) -> None:
         super().__init__()
         self.upsample = nn.Upsample(
             scale_factor=2, mode="bilinear", align_corners=False
         )
-        self.block = DepthwiseSeparableBlock(input_channels, output_channels)
+        self.block = DepthwiseSeparableBlock(
+            input_channels + skip_channels, output_channels
+        )
 
-    def forward(self, feature_map: Tensor) -> Tensor:
-        # [B, C_in, H, W] -> [B, C_out, 2H, 2W]
-        return self.block(self.upsample(feature_map))
+    def forward(self, feature_map: Tensor, skip: Tensor | None = None) -> Tensor:
+        # [B, C_in, H, W] (+ skip [B, C_skip, 2H, 2W]) -> [B, C_out, 2H, 2W]
+        feature_map = self.upsample(feature_map)
+        if skip is not None:
+            feature_map = torch.cat((feature_map, skip), dim=1)
+        return self.block(feature_map)
 
 
 class ProgressiveUpsamplingDecoder(nn.Module):
-    """[B, 768, 32, 32] -> [B, 1, 512, 512] with 4 light upsampling stages."""
+    """[B, 768, 32, 32] -> [B, 1, 512, 512] with 4 light upsampling stages.
 
-    def __init__(self, input_channels: int = 768) -> None:
+    With `use_spatial_stem`, stem_s2 (48 ch) is fused at 128x128 and stem_s1
+    (24 ch) at 256x256, each before that stage's refinement block. The last
+    stage (256 -> 512) never receives a skip.
+    """
+
+    def __init__(self, input_channels: int = 768, use_spatial_stem: bool = False) -> None:
         super().__init__()
+        self.use_spatial_stem = use_spatial_stem
+        s2 = SpatialStem.S2_CHANNELS if use_spatial_stem else 0
+        s1 = SpatialStem.S1_CHANNELS if use_spatial_stem else 0
         self.projection = nn.Sequential(
             nn.Conv2d(input_channels, 256, kernel_size=1, bias=False),
             nn.BatchNorm2d(256),
             nn.GELU(),
         )
-        self.stages = nn.Sequential(
-            UpsampleStage(256, 128),  # 32  -> 64
-            UpsampleStage(128, 64),  # 64  -> 128
-            UpsampleStage(64, 32),  # 128 -> 256
-            UpsampleStage(32, 32),  # 256 -> 512 (32 channels kept)
+        self.stages = nn.ModuleList(
+            [
+                UpsampleStage(256, 128),  # 32  -> 64
+                UpsampleStage(128, 64, skip_channels=s2),  # 64  -> 128 (+ stem_s2)
+                UpsampleStage(64, 32, skip_channels=s1),  # 128 -> 256 (+ stem_s1)
+                UpsampleStage(32, 32),  # 256 -> 512, no skip
+            ]
         )
         self.output_layer = nn.Conv2d(32, 1, kernel_size=1)
 
-    def forward(self, feature_map: Tensor) -> Tensor:
+    def forward(
+        self,
+        feature_map: Tensor,
+        stem_features: tuple[Tensor, Tensor] | None = None,
+    ) -> Tensor:
+        if self.use_spatial_stem and stem_features is None:
+            raise ValueError("This decoder was built with the spatial stem and needs stem_features")
+        stem_1, stem_2 = stem_features if self.use_spatial_stem else (None, None)
         feature_map = self.projection(feature_map)  # [B, 256, 32, 32]
-        feature_map = self.stages(feature_map)  # [B, 32, 512, 512]
+        feature_map = self.stages[0](feature_map)  # [B, 128, 64, 64]
+        feature_map = self.stages[1](feature_map, stem_2)  # [B, 64, 128, 128]
+        feature_map = self.stages[2](feature_map, stem_1)  # [B, 32, 256, 256]
+        feature_map = self.stages[3](feature_map)  # [B, 32, 512, 512]
         return self.output_layer(feature_map)  # [B, 1, 512, 512] raw logits
 
 
@@ -104,6 +179,8 @@ class DenseViTSegmenter(nn.Module):
         self,
         backbone_name: str = "vit_base_patch16_224.mae",
         pretrained: bool = False,
+        drop_path_rate: float = 0.1,
+        use_spatial_stem: bool = True,
     ) -> None:
         super().__init__()
         import timm  # imported here so the module can be read without timm
@@ -113,8 +190,11 @@ class DenseViTSegmenter(nn.Module):
             pretrained=pretrained,
             img_size=IMAGE_SIZE,
             num_classes=0,
+            drop_path_rate=drop_path_rate,
         )
         self.backbone_name = backbone_name
+        self.drop_path_rate = drop_path_rate
+        self.use_spatial_stem = use_spatial_stem
         self.embed_dim: int = backbone.embed_dim
         self.num_prefix_tokens: int = backbone.num_prefix_tokens
 
@@ -128,7 +208,13 @@ class DenseViTSegmenter(nn.Module):
         self.blocks = backbone.blocks
         self.norm = self._select_final_norm(backbone)
 
-        self.decoder = ProgressiveUpsamplingDecoder(self.embed_dim)
+        # Distinct submodules, separate from the ViT encoder parameters.
+        self.spatial_stem: SpatialStem | None = (
+            SpatialStem(input_channels=3) if use_spatial_stem else None
+        )
+        self.decoder = ProgressiveUpsamplingDecoder(
+            self.embed_dim, use_spatial_stem=use_spatial_stem
+        )
         self._backbone_for_embedding = backbone  # only used for _pos_embed
 
     @staticmethod
@@ -181,20 +267,41 @@ class DenseViTSegmenter(nn.Module):
             batch_size, channels, grid, grid
         )
 
-    def forward_decoder(self, spatial_tokens: Tensor) -> Tensor:
-        """[B, 1024, 768] -> [B, 1, 512, 512] raw logits."""
-        return self.decoder(self.tokens_to_feature_map(spatial_tokens))
+    def forward_stem(self, images: Tensor) -> tuple[Tensor, Tensor] | None:
+        """RGB -> (stem_s1 [B,24,256,256], stem_s2 [B,48,128,128]) or None."""
+        if self.spatial_stem is None:
+            return None
+        return self.spatial_stem(images)
+
+    def forward_decoder(
+        self,
+        spatial_tokens: Tensor,
+        stem_features: tuple[Tensor, Tensor] | None = None,
+    ) -> Tensor:
+        """[B, 1024, 768] (+ stem features) -> [B, 1, 512, 512] raw logits."""
+        return self.decoder(self.tokens_to_feature_map(spatial_tokens), stem_features)
 
     def forward(self, images: Tensor) -> Tensor:
+        stem_features = self.forward_stem(images)
         spatial_tokens, _ = self.forward_encoder(images)
-        return self.forward_decoder(spatial_tokens)
+        return self.forward_decoder(spatial_tokens, stem_features)
+
+    def _head_parameter_ids(self) -> set[int]:
+        modules = [self.decoder] + ([self.spatial_stem] if self.spatial_stem is not None else [])
+        return {id(p) for module in modules for p in module.parameters()}
 
     def encoder_parameters(self) -> list[nn.Parameter]:
         """Parameters of the ViT encoder (patch embed, tokens, blocks, norm)."""
-        decoder_ids = {id(p) for p in self.decoder.parameters()}
-        return [p for p in self.parameters() if id(p) not in decoder_ids]
+        head_ids = self._head_parameter_ids()
+        return [p for p in self.parameters() if id(p) not in head_ids]
+
+    def stem_decoder_parameters(self) -> list[nn.Parameter]:
+        """Parameters of the spatial stem (if any) and the decoder."""
+        head_ids = self._head_parameter_ids()
+        return [p for p in self.parameters() if id(p) in head_ids]
 
 
 if __name__ == "__main__":
     model = DenseViTSegmenter(pretrained=False)
     print(tuple(model(torch.randn(1, 3, IMAGE_SIZE, IMAGE_SIZE)).shape))
+

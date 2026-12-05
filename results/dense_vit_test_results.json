@@ -1,0 +1,68 @@
+{
+  "checkpoint": "checkpoints\\dense_vit_best.pt",
+  "checkpoint_epoch": 36,
+  "best_val_f1": 0.6773722478464566,
+  "smoke_test": false,
+  "spatial_stem": true,
+  "test": {
+    "num_tiles": 167,
+    "loss": 0.26565205363813277,
+    "micro_f1": 0.6631327213809154,
+    "micro_iou": 0.4960348210974971,
+    "precision": 0.6962599535731131,
+    "recall": 0.6330146276384543,
+    "boundary_f1_mean": 0.7780547449674197,
+    "hd95_median": 20.615528128088304,
+    "hd95_valid_tiles": 165
+  },
+  "compute": {
+    "encoder_gflops": 214.054244352,
+    "stem_gflops": 1.783627776,
+    "decoder_gflops": 2.28851712,
+    "stem_decoder_gflops": 4.072144896,
+    "total_gflops": 218.126389248,
+    "encoder_share_percent": 98.13312597799887
+  },
+  "latency": {
+    "batch_1": {
+      "ms_per_image": 12.199731999990036,
+      "fps": 81.9690137456148
+    },
+    "batch_4": {
+      "ms_per_image": 12.133360499997252,
+      "fps": 82.41739788414154
+    }
+  },
+  "parameters_millions": {
+    "encoder": 86.43456,
+    "spatial_stem": 0.037224,
+    "decoder": 0.250505,
+    "stem_decoder": 0.287729,
+    "total": 86.722289
+  },
+  "device": "cuda",
+  "args": {
+    "epochs": 60,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "encoder_lr": 0.0002,
+    "decoder_lr": 0.001,
+    "layer_decay": 0.75,
+    "drop_path_rate": 0.1,
+    "no_spatial_stem": false,
+    "weight_decay": 0.05,
+    "warmup_epochs": 5,
+    "max_grad_norm": 1.0,
+    "seed": 67,
+    "deterministic": false,
+    "num_workers": 2,
+    "data_dir": "data/raw",
+    "splits_dir": "data/splits",
+    "backbone_name": "vit_base_patch16_224.mae",
+    "no_pretrained": false,
+    "resume": null,
+    "eval_only": false,
+    "checkpoint": null,
+    "smoke_test": false
+  }
+}
