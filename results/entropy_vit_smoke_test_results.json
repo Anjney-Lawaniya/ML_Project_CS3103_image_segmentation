@@ -1,0 +1,247 @@
+{
+  "checkpoint": "checkpoints\\entropy_vit_smoke_best.pt",
+  "checkpoint_epoch": 2,
+  "best_val_f1": 0.6882581372046526,
+  "smoke_test": true,
+  "train_tau": 0.5,
+  "prune_after_blocks": [
+    2,
+    5,
+    8
+  ],
+  "last_layer_fusion": true,
+  "spatial_stem": true,
+  "evaluation_notes": "Test metrics and GFLOPs are computed tile by tile (B=1) over every test tile, physical_pruning=True, AMP on CUDA. mean_total_gflops is the exact mean of FlopCounterMode totals per tile (gflops_tiles_counted tiles). Latency is the median of repeated passes over real test tiles at each batch size.",
+  "tau_sweep": [
+    {
+      "tau": 0.0,
+      "num_tiles": 2,
+      "micro_f1": 0.7302654302946568,
+      "micro_iou": 0.5751323526334512,
+      "precision": 0.695928495467666,
+      "recall": 0.7681665735047513,
+      "boundary_f1_mean": 0.9261366286330812,
+      "hd95_median": 6.5,
+      "hd95_valid_tiles": 2,
+      "mean_active_ratio": 1.0,
+      "active_ratio_per_stage": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_total_gflops": 218.13110784,
+      "gflops_tiles_counted": 2,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 16.749037499721453,
+          "fps": 59.704923343602914,
+          "speedup_vs_tau0": 1.0
+        },
+        "batch_4": {
+          "ms_per_image": 12.081449999641336,
+          "fps": 82.77152163272514,
+          "speedup_vs_tau0": 1.0
+        }
+      }
+    },
+    {
+      "tau": 0.5,
+      "num_tiles": 2,
+      "micro_f1": 0.728000848671299,
+      "micro_iou": 0.5723280930736834,
+      "precision": 0.6926221235365362,
+      "recall": 0.767188373392957,
+      "boundary_f1_mean": 0.9254014539338156,
+      "hd95_median": 6.5,
+      "hd95_valid_tiles": 2,
+      "mean_active_ratio": 0.95562744140625,
+      "active_ratio_per_stage": [
+        0.9638671875,
+        0.95166015625,
+        0.94921875
+      ],
+      "mean_total_gflops": 210.74893286399998,
+      "gflops_tiles_counted": 2,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 11.705862499638897,
+          "fps": 85.42728056397793,
+          "speedup_vs_tau0": 1.430824725665292
+        },
+        "batch_4": {
+          "ms_per_image": 13.252174999706767,
+          "fps": 75.45931139772355,
+          "speedup_vs_tau0": 0.9116578976589627
+        }
+      }
+    },
+    {
+      "tau": 0.8,
+      "num_tiles": 2,
+      "micro_f1": 0.7008926757243678,
+      "micro_iou": 0.5395186853520186,
+      "precision": 0.6800462634387404,
+      "recall": 0.7230575740637227,
+      "boundary_f1_mean": 0.9211403921641714,
+      "hd95_median": 6.6097722286464435,
+      "hd95_valid_tiles": 2,
+      "mean_active_ratio": 0.3043212890625,
+      "active_ratio_per_stage": [
+        0.3837890625,
+        0.2705078125,
+        0.23583984375
+      ],
+      "mean_total_gflops": 114.270741504,
+      "gflops_tiles_counted": 2,
+      "latency": {
+        "batch_1": {
+          "ms_per_image": 9.938525000052323,
+          "fps": 100.61855255128255,
+          "speedup_vs_tau0": 1.685263909849125
+        },
+        "batch_4": {
+          "ms_per_image": 8.960887500052195,
+          "fps": 111.59608911440695,
+          "speedup_vs_tau0": 1.3482425707912262
+        }
+      }
+    }
+  ],
+  "ablations": {
+    "entropy": {
+      "num_tiles": 2,
+      "micro_f1": 0.728000848671299,
+      "micro_iou": 0.5723280930736834,
+      "precision": 0.6926221235365362,
+      "recall": 0.767188373392957,
+      "boundary_f1_mean": 0.9254014539338156,
+      "hd95_median": 6.5,
+      "hd95_valid_tiles": 2,
+      "mean_active_ratio": 0.95562744140625,
+      "active_ratio_per_stage": [
+        0.9638671875,
+        0.95166015625,
+        0.94921875
+      ],
+      "mean_total_gflops": 210.74893286399998,
+      "gflops_tiles_counted": 2
+    },
+    "random": {
+      "num_tiles": 2,
+      "micro_f1": 0.7305209068278332,
+      "micro_iou": 0.575449340408129,
+      "precision": 0.6974757873865629,
+      "recall": 0.7668529904974847,
+      "boundary_f1_mean": 0.9279015999780367,
+      "hd95_median": 6.0,
+      "hd95_valid_tiles": 2,
+      "mean_active_ratio": 0.95562744140625,
+      "active_ratio_per_stage": [
+        0.9638671875,
+        0.95166015625,
+        0.94921875
+      ],
+      "mean_total_gflops": 210.74893286399998,
+      "gflops_tiles_counted": 2
+    },
+    "inverted_confidence": {
+      "num_tiles": 2,
+      "micro_f1": 0.7250521615479687,
+      "micro_iou": 0.5686916277518346,
+      "precision": 0.6911850406668862,
+      "recall": 0.7624091671324762,
+      "boundary_f1_mean": 0.9237882650004143,
+      "hd95_median": 6.885164807134504,
+      "hd95_valid_tiles": 2,
+      "mean_active_ratio": 0.9466552734375,
+      "active_ratio_per_stage": [
+        0.9638671875,
+        0.9375,
+        0.9345703125
+      ],
+      "mean_total_gflops": 209.274244608,
+      "gflops_tiles_counted": 2
+    }
+  },
+  "latency_tiles": 8,
+  "ablation_tau": 0.5,
+  "per_tile": [
+    {
+      "tile_id": "23878975_15.tiff",
+      "gt_road_density_percent": 3.0147552490234375,
+      "mean_active_ratio": 0.95166015625,
+      "stage_active_ratios": [
+        0.9541015625,
+        0.9501953125,
+        0.9501953125
+      ],
+      "tile_f1": 0.7051551201306275,
+      "gflops": 210.09172992
+    },
+    {
+      "tile_id": "22379005_15.tiff",
+      "gt_road_density_percent": 10.634231567382812,
+      "mean_active_ratio": 0.9595947265625,
+      "stage_active_ratios": [
+        0.9736328125,
+        0.953125,
+        0.9482421875
+      ],
+      "tile_f1": 0.73472470135933,
+      "gflops": 211.406135808
+    }
+  ],
+  "pearson_r_density_vs_active_ratio": null,
+  "parameters_millions": {
+    "encoder": 86.43456,
+    "aux_heads": 0.002307,
+    "total": 86.724596
+  },
+  "device": "cuda",
+  "args": {
+    "epochs": 2,
+    "aux_warmup_epochs": 1,
+    "aux_warmup_lr": 0.005,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "encoder_lr": 5e-05,
+    "decoder_lr": 0.0002,
+    "aux_lr": 0.001,
+    "layer_decay": 0.75,
+    "weight_decay": 0.05,
+    "warmup_epochs": 2,
+    "max_grad_norm": 1.0,
+    "train_tau": 0.5,
+    "aux_weight": 0.4,
+    "sparsity_weight": 0.01,
+    "sparsity_ramp_epochs": 5,
+    "drop_path_rate": 0.1,
+    "prune_after_blocks": [
+      2,
+      5,
+      8
+    ],
+    "last_layer_fusion": true,
+    "no_spatial_stem": false,
+    "backbone_name": "vit_base_patch16_224.mae",
+    "dense_checkpoint": "checkpoints/dense_vit_best.pt",
+    "no_warm_start": false,
+    "no_pretrained": false,
+    "seed": 67,
+    "deterministic": false,
+    "num_workers": 0,
+    "data_dir": "data/raw",
+    "splits_dir": "data/splits",
+    "resume": null,
+    "eval_only": false,
+    "checkpoint": null,
+    "eval_taus": [
+      0.0,
+      0.5,
+      0.8
+    ],
+    "latency_warmup": 20,
+    "latency_repeats": 3,
+    "smoke_test": true
+  }
+}

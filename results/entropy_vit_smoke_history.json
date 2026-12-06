@@ -1,0 +1,52 @@
+[
+  {
+    "epoch": 1,
+    "phase": "A_aux_warmup",
+    "train_loss": 0.621187299489975,
+    "main_loss": null,
+    "aux_loss": 0.621187299489975,
+    "sparsity_loss": null,
+    "sparsity_weight": 0.0,
+    "val_tau": 0.5,
+    "val_loss": 0.2328990027308464,
+    "val_f1": 0.6907634968080003,
+    "val_iou": 0.5276078807181713,
+    "val_precision": 0.6888506582518377,
+    "val_recall": 0.692686988297331,
+    "val_active_ratio": 0.93865966796875,
+    "val_active_ratio_per_stage": [
+      0.945556640625,
+      0.93505859375,
+      0.9337158203125
+    ],
+    "top_encoder_lr": NaN,
+    "decoder_lr": NaN,
+    "aux_lr": 0.005,
+    "epoch_seconds": 2.0400353000004543
+  },
+  {
+    "epoch": 2,
+    "phase": "B_joint",
+    "train_loss": 0.4105323851108551,
+    "main_loss": 0.24831169843673706,
+    "aux_loss": 0.4055517166852951,
+    "sparsity_loss": 0.9343262016773224,
+    "sparsity_weight": 0.0,
+    "val_tau": 0.5,
+    "val_loss": 0.2339760735630989,
+    "val_f1": 0.6882581372046526,
+    "val_iou": 0.5246902281047592,
+    "val_precision": 0.6870620989748506,
+    "val_recall": 0.6894583468245524,
+    "val_active_ratio": 0.9073486328125,
+    "val_active_ratio_per_stage": [
+      0.928466796875,
+      0.89990234375,
+      0.8868408203125
+    ],
+    "top_encoder_lr": 5e-05,
+    "decoder_lr": 0.0002,
+    "aux_lr": 0.001,
+    "epoch_seconds": 1.8349035999999614
+  }
+]

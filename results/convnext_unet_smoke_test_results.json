@@ -1,0 +1,59 @@
+{
+  "model": "convnext_unet",
+  "checkpoint": "checkpoints\\convnext_unet_smoke_best.pt",
+  "checkpoint_epoch": 1,
+  "best_val_f1": 0.0009010914240002942,
+  "smoke_test": true,
+  "test": {
+    "num_tiles": 8,
+    "loss": 0.759508341550827,
+    "micro_f1": 0.0,
+    "micro_iou": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "boundary_f1_mean": 0.0,
+    "hd95_median": 451.9938633626536,
+    "hd95_valid_tiles": 2
+  },
+  "gflops": 65.279492096,
+  "latency": {
+    "batch_1": {
+      "ms_per_image": 8.939762499949211,
+      "fps": 111.85979493366645
+    },
+    "batch_4": {
+      "ms_per_image": 7.872053125083767,
+      "fps": 127.03166303763467
+    },
+    "latency_tiles": 32
+  },
+  "parameters_millions": {
+    "encoder": 27.818592,
+    "decoder": 3.323377,
+    "total": 31.141969
+  },
+  "device": "cuda",
+  "args": {
+    "model": "all",
+    "epochs": 40,
+    "warmup_epochs": 3,
+    "batch_size": 4,
+    "grad_accum_steps": 2,
+    "encoder_lr": 0.0001,
+    "decoder_lr": 0.001,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "seed": 67,
+    "deterministic": false,
+    "num_workers": 2,
+    "data_dir": "data/raw",
+    "splits_dir": "data/splits",
+    "no_pretrained": false,
+    "resume": null,
+    "eval_only": false,
+    "checkpoint": null,
+    "latency_warmup": 20,
+    "latency_repeats": 3,
+    "smoke_test": true
+  }
+}
